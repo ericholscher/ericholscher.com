@@ -3,42 +3,57 @@
 # readthedocs-cli whenever it changes on main. A redirect added in the Read the Docs
 # dashboard and missing here is deleted on the next sync.
 #
-# "page" redirects only fire when the old URL 404s, so retire a page by deleting it.
+# "page" redirects only fire when the old URL 404s, unless they have "force: true".
+# readthedocs-cli ignores "force", so it is set through the API and lost if the sync recreates a redirect.
 ---
 # Folded into Adventures.
 - type: page
-  from_url: /backpacking/
+  from_url: /backpacking
   to_url: /adventures/
+  force: true
 
 - type: page
-  from_url: /bike/
+  from_url: /bike
   to_url: /adventures/
+  force: true
 
 - type: page
-  from_url: /pct/thoughts/
+  from_url: /pct/thoughts
   to_url: /pct/
+  force: true
 
 # Old top-level pages retired into posts.
 - type: page
-  from_url: /books/
+  from_url: /books
   to_url: /blog/2023/feb/10/books-ive-liked/
+  force: true
 
 - type: page
-  from_url: /favorites/
+  from_url: /favorites
   to_url: /blog/2023/feb/10/books-ive-liked/
+  force: true
 
 - type: page
-  from_url: /consulting/
+  from_url: /consulting
   to_url: /speaking/
+  force: true
 
 - type: page
-  from_url: /roadmap/
+  from_url: /roadmap
   to_url: /speaking/
+  force: true
 
 - type: page
-  from_url: /digital-nomad/
+  from_url: /digital-nomad
   to_url: /blog/2019/feb/21/puerto-varas-digital-nomad-guide/
+  force: true
 
 - type: page
-  from_url: /digital-nomad/chile/puerto-varas/
+  from_url: /digital-nomad/chile/puerto-varas
   to_url: /blog/2019/feb/21/puerto-varas-digital-nomad-guide/
+  force: true
+
+# Forwards old .html URLs to their clean versions.
+- type: html_to_clean_url
+  from_url: /
+  to_url: /
