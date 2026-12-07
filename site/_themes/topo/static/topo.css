@@ -404,15 +404,12 @@ ul.postlist p.ablog-post-excerpt { font-size: 16px; color: var(--text-2); margin
 .topo-collection .topo-recent-head { margin-top: 36px; }
 .body .topo-recent-head h2,
 .body .topo-plaque, .topo-plaque { font-family: var(--sans); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4; margin: 0 0 16px; color: var(--sign-text); background: var(--sign); padding: 6px 12px; border-radius: 3px; display: inline-block; box-shadow: inset 0 0 0 1px var(--sign-2), inset 0 0 0 2px rgba(219,166,62,.55); }
-/* The section signs: routed letters on a board, an edge, a gold inset line, and a bolt at each end,
+/* The section signs: routed letters on a board, an edge, a gold inset line, and a routed trail arrow at one end,
    like a trailhead sign. */
 .topo-recent-head h2, .body .topo-plaque, .topo-plaque {
   position: relative; font-size: 15px; line-height: 1.4; letter-spacing: .1em; padding: 7px 28px 6px;
   border: 2px solid var(--sign-2); border-radius: 5px;
-  background:
-    radial-gradient(circle at 12px 50%, var(--sign-gold) 0 2px, var(--sign-2) 2.5px 3px, transparent 3.5px),
-    radial-gradient(circle at calc(100% - 12px) 50%, var(--sign-gold) 0 2px, var(--sign-2) 2.5px 3px, transparent 3.5px),
-    var(--sign);
+  background: var(--sign);
   box-shadow: inset 0 0 0 2px var(--sign), inset 0 0 0 3px color-mix(in srgb, var(--sign-gold) 60%, transparent), 0 2px 0 color-mix(in srgb, var(--ink) 30%, transparent);
   text-shadow: 0 1px 0 var(--sign-2), 0 -1px 0 color-mix(in srgb, var(--sign-text) 20%, transparent);
 }
@@ -726,3 +723,16 @@ body .doc-diff-chunk-selected { background-color: color-mix(in srgb, var(--sign-
 
 /* Keyboard focus */
 a:focus-visible, input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* Trail arrow, routed like the letters. Each sign points left or right (topo-sign-left / topo-sign-right);
+   a sign with neither, like those in .rst pages, points right. */
+.topo-recent-head h2, .body .topo-plaque, .topo-plaque { padding: 7px 44px 6px 16px; }
+.topo-recent-head h2::after, .body .topo-plaque::after, .topo-plaque::after {
+  content: ""; position: absolute; top: 50%; right: 14px; width: 20px; height: 10px; margin-top: -5px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10'%3E%3Cpath d='M0 3.6h12.5V0L20 5l-7.5 5V6.4H0z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10'%3E%3Cpath d='M0 3.6h12.5V0L20 5l-7.5 5V6.4H0z'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 1px 0 var(--sign-2));
+}
+.topo-recent-head h2.topo-sign-left, .topo-plaque.topo-sign-left { padding: 7px 16px 6px 44px; }
+.topo-sign-left::after { right: auto; left: 14px; transform: scaleX(-1); }
