@@ -58,16 +58,16 @@ Headless Chromium can't play H.264, so a video that "won't play" there is not a 
 The look is linen paper, umber ink, forest-green links, and public-land trail signage:
 
 - **Labels:** brown plaques with a gold inset line.
-- **Type:** Newsreader serif headings, with IBM Plex Sans and Plex Mono for text and labels.
+- **Type:** Newsreader serif headings, with IBM Plex Sans for text and labels. Plex Mono is for code only (an all-mono metadata layer read as a template look).
 - **Texture:** a public-domain USGS topo map behind the home intro.
 - **Footer:** a ridgeline above it: the Cascades from just east of Redmond, Bachelor to Jefferson with the Three Sisters, traced from real elevation data by `scripts/skyline.py`.
 
 Keep that identity. Work within the existing tokens in `topo.css` rather than adding colors.
 
 - **Layout:** the masthead, home intro, columns, and footer share one frame (`--frame` in `topo.css`), so wide screens center the page instead of leaving all the spare width on the right. Body text is 18px, capped at `--measure` (37em, about 75 characters a line); keep it within 45 to 80.
-- **Type sizes:** stick to the existing steps (serif headings 40/28/24/20/18, plus the home H1 and the wordmark; sans 18/17/16/15/14; mono 12/11). Sizes 1px apart read as a mistake, not a level.
+- **Type sizes:** stick to the existing steps (serif headings 40/28/24/20/18, plus the home H1 and the wordmark; sans 18/17/16/15/14, plus 12 for the footer's peak labels, which collide at 14). Sizes 1px apart read as a mistake, not a level.
 - **Colors:** every color is a token on `:root`; don't add hex literals elsewhere.
-- **Section labels:** use `.topo-plaque` (the filled brown plaque) in the content. Sidebar labels (`.topo-side-label`) are lighter on purpose: umber small caps over a short gold rule, since Eric found plaques overbearing there.
+- **Section labels:** use `.topo-plaque` (the filled brown plaque) in the content, in bold sentence case (no all-caps or letter spacing). Sidebar labels (`.topo-side-label`) are lighter on purpose: umber bold text over a short gold rule, since Eric found plaques overbearing there.
 - **Calls to action:** one pattern everywhere. A paper card with a forest top edge (`.topo-cta`) holds one primary `.topo-button`, optionally with a `.topo-button-quiet` beside it. Buttons are 44px tall.
 - **The mark:** a diamond blaze with the Newsreader pilcrow as a path, in `layout.html` and `_static/img/favicon.svg`.
   - The pilcrow is centered so its widest points (the flag at top right, the stem foot at bottom right, the bowl at top left) sit the same distance inside the gold line: `translate(20.882 42.118) scale(0.016)`. Centering its bounding box instead pushed the flag through the gold line.
