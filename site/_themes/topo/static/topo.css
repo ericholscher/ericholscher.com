@@ -404,6 +404,19 @@ ul.postlist p.ablog-post-excerpt { font-size: 16px; color: var(--text-2); margin
 .topo-collection .topo-recent-head { margin-top: 36px; }
 .body .topo-recent-head h2,
 .body .topo-plaque, .topo-plaque { font-family: var(--sans); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4; margin: 0 0 16px; color: var(--sign-text); background: var(--sign); padding: 6px 12px; border-radius: 3px; display: inline-block; box-shadow: inset 0 0 0 1px var(--sign-2), inset 0 0 0 2px rgba(219,166,62,.55); }
+/* The section signs: routed letters on a stained board, an edge, a gold inset line, and a bolt at each end,
+   like a trailhead sign. */
+.topo-recent-head h2, .body .topo-plaque, .topo-plaque {
+  position: relative; font-size: 15px; line-height: 1.4; letter-spacing: .1em; padding: 7px 28px 6px;
+  border: 2px solid var(--sign-2); border-radius: 5px;
+  background:
+    radial-gradient(circle at 12px 50%, var(--sign-gold) 0 2px, var(--sign-2) 2.5px 3px, transparent 3.5px),
+    radial-gradient(circle at calc(100% - 12px) 50%, var(--sign-gold) 0 2px, var(--sign-2) 2.5px 3px, transparent 3.5px),
+    repeating-linear-gradient(178deg, transparent 0 5px, color-mix(in srgb, var(--sign-2) 35%, transparent) 5px 6px, transparent 6px 11px),
+    var(--sign);
+  box-shadow: inset 0 0 0 2px var(--sign), inset 0 0 0 3px color-mix(in srgb, var(--sign-gold) 60%, transparent), 0 2px 0 color-mix(in srgb, var(--ink) 30%, transparent);
+  text-shadow: 0 1px 0 var(--sign-2), 0 -1px 0 color-mix(in srgb, var(--sign-text) 20%, transparent);
+}
 .topo-catalog-block h2 { font-size: 24px; margin: 18px 0 0; }
 .body .topo-archive-year h2, .topo-archive-year h2 { font-size: 28px; margin: 28px 0 10px; }
 .topo-archive-year h2 a { color: var(--sign); border-bottom: 0; }
