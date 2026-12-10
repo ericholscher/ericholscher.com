@@ -1,16 +1,14 @@
 // Live previews of the posts Eric wrote on company blogs (the archive's "elsewhere" rows).
 //
 // Read the Docs' own link previews only cover links on this site, so this does the same for these
-// links: on hover or keyboard focus it asks the Read the Docs embed API for the post (all four blogs
-// are hosted there) and shows it in the same card, styled by the link-preview rules in topo.css.
-// data-preview on each link is the CSS selector for the post's body on its blog (_data/blogs.yml).
-// It's progressive enhancement: without it, or on a touch screen, the link just goes to the post.
+// links: on hover or keyboard focus it fetches the post itself (the four blogs are served by Read the
+// Docs, which allows cross-origin GETs) and shows its body in the same card, styled by the
+// link-preview rules in topo.css. data-preview on each link is the CSS selector for the post's body on
+// its blog (_data/blogs.yml). It's progressive enhancement: without it, or on a touch screen, the link
+// just goes to the post.
 (function () {
   var links = document.querySelectorAll("a[data-preview]");
   if (!links.length || !window.fetch || matchMedia("(hover: none)").matches) return;
-  // On Read the Docs the API is served from this domain; elsewhere (a local build) use the main host.
-  var local = location.protocol === "file:" || /^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname);
-  var api = local ? "https://app.readthedocs.org/api/v3/embed/" : "/_/api/v3/embed/";
   var cache = {};
   var card = null;
   var showTimer = null;
@@ -19,19 +17,22 @@
   function fetchBody(link) {
     var url = link.href;
     if (!cache[url]) {
-      var query = new URLSearchParams({ url: url, maincontent: link.dataset.preview });
-      cache[url] = fetch(api + "?" + query).then(function (r) {
-        if (!r.ok) throw new Error("Embed API: " + r.status);
-        return r.json();
-      }).then(function (data) { return clean(data.content, url); });
+      cache[url] = fetch(url).then(function (r) {
+        if (!r.ok) throw new Error(url + ": " + r.status);
+        // r.url is where any redirect landed, so relative links resolve against the real page.
+        return r.text().then(function (html) { return clean(html, link.dataset.preview, r.url); });
+      });
       cache[url].catch(function () { delete cache[url]; });
     }
     return cache[url];
   }
 
   // Keep the post's own text: no scripts, embeds, or heading anchors, and links that work from here.
-  function clean(html, base) {
-    var doc = new DOMParser().parseFromString(html, "text/html");
+  function clean(html, selector, base) {
+    var page = new DOMParser().parseFromString(html, "text/html");
+    var body = page.querySelector(selector);
+    if (!body) throw new Error("No " + selector + " in " + base);
+    var doc = new DOMParser().parseFromString(body.outerHTML, "text/html");
     doc.querySelectorAll("script, style, iframe, object, form, .headerlink").forEach(function (el) { el.remove(); });
     doc.querySelectorAll("*").forEach(function (el) {
       for (var i = el.attributes.length - 1; i >= 0; i--) {
@@ -39,7 +40,8 @@
         if (/^on/i.test(name) || name === "style" || name === "class" || name === "id") el.removeAttribute(name);
       }
       if (el.hasAttribute("href")) el.setAttribute("href", new URL(el.getAttribute("href"), base).href);
-      if (el.hasAttribute("src")) el.setAttribute("src", new URL(el.getAttribute("src"), base).href);
+      // Old posts have some http:// images, which an https page would block as mixed content.
+      if (el.hasAttribute("src")) el.setAttribute("src", new URL(el.getAttribute("src"), base).href.replace(/^http:/, "https:"));
       el.removeAttribute("srcset");
     });
     // The blog's own title goes; the card puts the title from the archive on top instead.

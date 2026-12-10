@@ -109,8 +109,8 @@ def pelican_posts(repo, folder, blog, url, slug_from_file=False):
 
 
 def current_url(url):
-    """Where a post lives now: the old Read the Docs blog forwards some posts to the new one. The archive's
-    live previews ask the embed API for the URL as written, and it doesn't follow redirects."""
+    """Where a post lives now: the old Read the Docs blog forwards some posts to the new one, so link
+    straight there and save readers (and the archive's live previews) the redirect."""
     if not url.startswith("https://blog.readthedocs.com/"):
         return url
     # The blogs sit behind Cloudflare, which turns away Python's default User-Agent.

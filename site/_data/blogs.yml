@@ -1,6 +1,6 @@
 # The company blogs in elsewhere.yml, by host: the CSS selector for a post's body on each.
-# Hovering one of these posts in the archive shows a live preview of it from Read the Docs'
-# embed API (all four blogs are hosted on Read the Docs), cut to this part of the page.
+# Hovering one of these posts in the archive fetches the post's page live from its blog and
+# shows this part of it in a preview card (see _themes/topo/static/topo-previews.js).
 about.readthedocs.com: div.ui.basic.padded.segment
 blog.readthedocs.com: .content > section
 www.writethedocs.org: "[role=main] > section"
