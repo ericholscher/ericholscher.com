@@ -38,9 +38,11 @@
 </ul>
 {%- endmacro %}
 
-{#- A post Eric wrote on a company blog (from topo_elsewhere): it links out, labeled with the blog. -#}
+{#- A post Eric wrote on a company blog (from topo_elsewhere): it links out, labeled with the blog.
+    data-preview names the post's body on its blog (topo_blogs), for the live preview in topo-previews.js. -#}
 {%- macro elsewhere_item(item) %}
-  <li class="topo-elsewhere"><time datetime="{{ item.date.isoformat() }}">{{ item.date.strftime('%b %Y') }}</time><span><a class="external" href="{{ item.url }}">{{ item.title }}</a> <span class="topo-elsewhere-blog">{{ item.blog }} blog<span aria-hidden="true"> &#8599;</span></span></span></li>
+  {%- set body = topo_blogs.get(item.url.split('/')[2]) %}
+  <li class="topo-elsewhere"><time datetime="{{ item.date.isoformat() }}">{{ item.date.strftime('%b %Y') }}</time><span><a class="external" href="{{ item.url }}"{% if body %} data-preview="{{ body }}"{% endif %}>{{ item.title }}</a> <span class="topo-elsewhere-blog">{{ item.blog }} blog<span aria-hidden="true"> &#8599;</span></span></span></li>
 {%- endmacro %}
 
 {#- An archive year: this site's posts and the posts elsewhere, by date. -#}

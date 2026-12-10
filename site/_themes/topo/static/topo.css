@@ -701,6 +701,13 @@ div.tooltip[data-linkpreview-href] :is(h1, h2, h3, h4) a { color: inherit; borde
 div.tooltip[data-linkpreview-href] p { margin: 0 0 10px; }
 div.tooltip[data-linkpreview-href] img { max-height: 240px; width: auto; }
 div.tooltip[data-linkpreview-href] .arrow { background: var(--paper); }
+/* The same card for the company-blog posts in the archive (topo-previews.js). RTD's sheet only loads on
+   Read the Docs, so these carry what it would: placement and scrolling. */
+div.tooltip.topo-preview { display: none; position: absolute; z-index: 1000; box-sizing: border-box; flex-direction: column; }
+div.tooltip.topo-preview .tooltip-content { box-sizing: border-box; min-height: 0; overflow: auto; }
+div.tooltip.topo-preview img { max-width: 100%; height: auto; }
+div.tooltip.topo-preview pre { font-family: var(--mono); font-size: 14px; overflow-x: auto; }
+div.tooltip.topo-preview .topo-preview-more { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); font-weight: 600; }
 body .doc-diff-chunk-selected { background-color: color-mix(in srgb, var(--sign-gold) 22%, transparent); }
 
 /* Footer */

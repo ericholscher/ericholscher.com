@@ -1,0 +1,7 @@
+# The company blogs in elsewhere.yml, by host: the CSS selector for a post's body on each.
+# Hovering one of these posts in the archive shows a live preview of it from Read the Docs'
+# embed API (all four blogs are hosted on Read the Docs), cut to this part of the page.
+about.readthedocs.com: div.ui.basic.padded.segment
+blog.readthedocs.com: .content > section
+www.writethedocs.org: "[role=main] > section"
+www.ethicalads.io: main .col-xl-8 > div:not([class])
