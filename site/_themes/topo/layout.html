@@ -213,7 +213,7 @@
   <div class="topo-ridge-inner">
     <ul class="topo-peaks" aria-label="Peaks in the skyline">
       {%- for p in topo_skyline.peaks %}
-      <li class="topo-peak topo-peak-row{{ p.row }}" style="left: {{ p.x }}%; --summit: {{ p.y }}px; --right: {{ p.right }}px">{{ p.name }}</li>
+      <li class="topo-peak topo-peak-row{{ p.row }}" style="left: {{ p.x }}%; --summit: {{ p.y }}px; --shift: {{ p.shift }}px; --right: {{ p.right }}px">{{ p.name }}</li>
       {%- endfor %}
     </ul>
     <svg viewBox="0 0 1280 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polygon points="{{ topo_skyline.points }}"></polygon></svg>
