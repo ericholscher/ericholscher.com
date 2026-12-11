@@ -1,5 +1,5 @@
 .. post:: 2010-02-06 10:02:32
-   :category: code
+   :category: community
 
 The role of designers in the Django community
 =============================================

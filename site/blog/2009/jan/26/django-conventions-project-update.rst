@@ -1,5 +1,5 @@
 .. post:: 2009-01-26 21:41:26
-   :category: code
+   :category: documentation, community
 
 Django Conventions Project Update
 =================================

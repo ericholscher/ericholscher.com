@@ -1,5 +1,5 @@
 .. post:: 2008-01-06 06:56:11
-   :category: code
+   :category: personal
 
 Cool Music Video
 ================
