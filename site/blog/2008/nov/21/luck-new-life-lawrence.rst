@@ -1,5 +1,5 @@
 .. post:: 2008-11-21 19:58:49
-   :category: code
+   :category: personal
 
 Luck and a New Life in Lawrence
 ===============================

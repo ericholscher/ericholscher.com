@@ -1,5 +1,5 @@
 .. post:: 2008-06-21 18:35:10
-   :category: code
+   :category: personal
 
 JOB!!
 =====
