@@ -4,7 +4,7 @@
 {%- set ns = namespace(years=[]) %}
 {%- for h in topo_hikes|selectattr('feature')|list|reverse %}{% if h.year not in ns.years %}{% set ns.years = ns.years + [h.year] %}{% endif %}{% endfor %}
 <section class="topo-features" id="long-ones">
-  <h2 class="topo-plaque">The long ones</h2>
+  <h2 class="topo-plaque topo-sign-right">The long ones</h2>
   <dl class="topo-feature-list">
   {%- for y in ns.years %}
     <dt>{{ y }}</dt>

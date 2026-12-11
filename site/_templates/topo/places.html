@@ -11,7 +11,7 @@
 {%- set ns2 = namespace(most=1) %}
 {%- for y in range(y0, y1 + 1) %}{% set ns2.most = [ns2.most, ns.years|select('equalto', y)|list|length]|max %}{% endfor %}
 <section class="topo-places" id="places">
-  <h2 class="topo-plaque">Places</h2>
+  <h2 class="topo-plaque topo-sign-left">Places</h2>
   <div class="topo-map" aria-label="Map of places">
     <div class="topo-map-bar">
       <div class="topo-map-tools">

@@ -9,7 +9,7 @@
 {%- for h in topo_hikes %}{% if h.kind not in ns.kinds %}{% set ns.kinds = ns.kinds + [h.kind] %}{% endif %}{% endfor %}
 {%- macro count(n, one, many) %}{{ n }} {{ one if n == 1 else many }}{% endmacro %}
 <section class="topo-log" id="hikes">
-  <h2 class="topo-plaque">Trips, year by year</h2>
+  <h2 class="topo-plaque topo-sign-left">Trips, year by year</h2>
   <p class="topo-log-kinds" aria-label="Show only">
     <span class="topo-log-label">Trips</span>
     <a class="topo-kind topo-kind-long" href="#long">long ones <span class="topo-kind-count">{{ topo_trip_list|selectattr('long')|list|length }}</span></a>
