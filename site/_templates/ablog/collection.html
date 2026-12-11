@@ -18,7 +18,7 @@
   {%- else %}
   <h1>{{ header }} {{ collection }}</h1>
   {%- endif %}
-  {{ entries(collection, pagename) }}
+  {{ entries(collection, pagename, year_ids=meta is not none) }}
   {%- set elsewhere = topo_elsewhere|selectattr('date.year', 'equalto', collection.name|int)|list if is_year else [] %}
   {%- if elsewhere %}
   <section class="topo-elsewhere-year">

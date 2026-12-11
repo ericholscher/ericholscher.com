@@ -157,6 +157,7 @@ img { max-width: 100%; height: auto; }
 }
 .topo-entry-meta { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .topo-kind { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--muted); border: 1px solid var(--rule-strong); border-radius: 3px; padding: 1px 6px; line-height: 1.5; }
+.topo-entry[id] { scroll-margin-top: 16px; }
 .topo-entry:last-of-type { border-bottom: 1px solid var(--rule); }
 .topo-entry-date { font-family: var(--sans); font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
 .topo-entry-body { min-width: 0; overflow-wrap: anywhere; }
