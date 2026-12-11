@@ -16,6 +16,10 @@
   <meta name="robots" content="noindex">
   {%- endif %}
   {{ super() }}
+  {#- Live previews of the company-blog posts in the archive: see the script. -#}
+  {%- if topo_elsewhere and pagename.startswith('blog/archive') %}
+  <script defer src="{{ pathto('_static/topo-previews.js', 1) }}"></script>
+  {%- endif %}
 {%- endblock %}
 
 {%- block htmltitle %}

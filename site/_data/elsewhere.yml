@@ -1,4 +1,4 @@
-# Posts Eric wrote on company blogs. The archive links out to them; they aren't copied here.
+# Posts Eric wrote on company blogs. The archive links out to them, with a live preview on hover; they aren't copied here.
 # Written by scripts/company_posts.py, which replaces this file: drop a post for good with SKIP there.
 - title: "Agent skills for the Read the Docs now available"
   date: 2026-02-11
@@ -43,7 +43,7 @@
 - title: "Read the Docs website migration to about.readthedocs.com"
   date: 2023-03-09
   blog: Read the Docs
-  url: https://blog.readthedocs.com/website-migration/
+  url: https://about.readthedocs.com/blog/2023/03/website-migration/
 - title: "Write the Docs 2022 Stats"
   date: 2023-01-13
   blog: Write the Docs
@@ -63,7 +63,7 @@
 - title: "Read the Docs 2021 Stats"
   date: 2022-03-21
   blog: Read the Docs
-  url: https://blog.readthedocs.com/read-the-docs-2021-stats/
+  url: https://about.readthedocs.com/blog/2022/03/read-the-docs-2021-stats/
 - title: "Write the Docs 2021 Stats"
   date: 2022-01-13
   blog: Write the Docs
