@@ -9,6 +9,7 @@
   {%- if meta %}
   <h1>{{ meta.title }}</h1>
   <p class="topo-landing-intro">{{ meta.intro }}</p>
+  {{ year_sparkline(topic=collection) }}
   <div class="topo-recent-head"><h2>{{ collection|length }} post{% if collection|length != 1 %}s{% endif %}</h2></div>
   {%- elif is_year %}
   <h1>{{ collection }}</h1>
@@ -17,7 +18,7 @@
   {%- else %}
   <h1>{{ header }} {{ collection }}</h1>
   {%- endif %}
-  {{ entries(collection, pagename) }}
+  {{ entries(collection, pagename, year_ids=meta is not none) }}
   {%- set elsewhere = topo_elsewhere|selectattr('date.year', 'equalto', collection.name|int)|list if is_year else [] %}
   {%- if elsewhere %}
   <section class="topo-elsewhere-year">

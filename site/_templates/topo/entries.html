@@ -9,8 +9,8 @@
 {#- Post links carry class="internal", like Sphinx's own, so Read the Docs link previews can find them. -#}
 
 {#- One post: its opening lines, or a hand-written summary for featured posts. -#}
-{%- macro entry(post, pagename, summary=None, level=3) %}
-<article class="topo-entry">
+{%- macro entry(post, pagename, summary=None, level=3, id=None) %}
+<article class="topo-entry"{% if id %} id="{{ id }}"{% endif %}>
   <div class="topo-entry-meta">{{ date(post, '%b %-d, %Y', 'topo-entry-date') }}</div>
   <div class="topo-entry-body">
     <h{{ level }}><a class="internal" href="{{ pathto(post.docname) }}{{ anchor(post) }}">{{ post.title }}</a></h{{ level }}>
@@ -24,7 +24,15 @@
 </article>
 {%- endmacro %}
 
-{%- macro entries(posts, pagename) %}{% for post in posts %}{{ entry(post, pagename) }}{% endfor %}{% endmacro %}
+{#- year_ids gives the first post of each year id="y<year>", so a topic page's chart can jump to that year. -#}
+{%- macro entries(posts, pagename, year_ids=False) %}
+{%- set seen = namespace(year=None) %}
+{%- for post in posts %}
+{%- set y = post.date.year if post.date else None %}
+{{- entry(post, pagename, id=('y' ~ y) if year_ids and y and y != seen.year else None) }}
+{%- set seen.year = y %}
+{%- endfor %}
+{%- endmacro %}
 
 {#- Featured posts: (post, summary) pairs. level is the title's heading level: 2 where no section heading sits above them. -#}
 {%- macro featured(items, pagename, level=3) %}{% for post, summary in items %}{{ entry(post, pagename, summary, level) }}{% endfor %}{% endmacro %}
@@ -105,17 +113,24 @@
 {%- endmacro %}
 
 {#- Posts per year as small columns, oldest to newest. Each column is this site's posts, with the posts on
-    company blogs (topo_elsewhere) stacked on top in gold. A column links to its year page, or for a year
+    company blogs (topo_elsewhere) stacked on top in gold. A column links to its year page (on a topic page,
+    to that year's first post further down the same page), or for a year
     with only posts elsewhere, to that year in the archive. Years with no posts get a short tick so gaps read
     as gaps. The year chips below it carry the same links in a size you can tap, so the chart is hidden from
     screen readers and skipped by Tab. current marks one year's column (on that year's page); caption=False
-    drops the caption. -#}
-{%- macro year_sparkline(current=None, caption=True) %}
-{%- set sp = namespace(own={}, other={}, top=1) %}
+    drops the caption. topic, a topic page's collection, counts only that topic's posts (no posts elsewhere)
+    over the whole blog's span of years, so topics line up with each other and with the blog's own chart. -#}
+{%- macro year_sparkline(current=None, caption=True, topic=None) %}
+{%- set sp = namespace(own={}, other={}, n={}, top=1) %}
 {%- for c in ablog.archive if c %}{% set _ = sp.own.update({c.name|int: c}) %}{% endfor %}
+{%- if topic %}
+{%- for post in topic %}{% set _ = sp.n.update({post.date.year: sp.n.get(post.date.year, 0) + 1}) %}{% endfor %}
+{%- else %}
+{%- for y, c in sp.own.items() %}{% set _ = sp.n.update({y: c|length}) %}{% endfor %}
 {%- for item in topo_elsewhere or [] %}{% set _ = sp.other.update({item.date.year: sp.other.get(item.date.year, 0) + 1}) %}{% endfor %}
+{%- endif %}
 {%- set years = (sp.own.keys()|list) + (sp.other.keys()|list) %}
-{%- for y in years %}{% set n = (sp.own[y]|length if y in sp.own else 0) + sp.other.get(y, 0) %}{% if n > sp.top %}{% set sp.top = n %}{% endif %}{% endfor %}
+{%- for y in years %}{% set n = sp.n.get(y, 0) + sp.other.get(y, 0) %}{% if n > sp.top %}{% set sp.top = n %}{% endif %}{% endfor %}
 {%- if years %}
 {%- set first, last = years|min, years|max %}
 {%- set w, gap, h = 12, 2, 40 %}
@@ -124,19 +139,19 @@
   <svg width="{{ width }}" height="{{ h + 18 }}" viewBox="0 0 {{ width }} {{ h + 18 }}" aria-hidden="true" focusable="false">
     {%- for y in range(first, last + 1) %}
     {%- set x = (y - first) * (w + gap) %}
-    {%- set own = sp.own[y]|length if y in sp.own else 0 %}
+    {%- set own = sp.n.get(y, 0) %}
     {%- set other = sp.other.get(y, 0) %}
     {%- if own or other %}
     {%- set bo = (own / sp.top * h)|round(1) if own else 0 %}
     {%- set bt = [((own + other) / sp.top * h)|round(1), 2]|max %}
-    {%- set href = pathto(sp.own[y].docname) if own else pathto(ablog.archive.docname) ~ '#y' ~ y %}
-    <a href="{{ href }}" tabindex="-1"><title>{{ y }}: {% if own %}{{ own }} post{{ '' if own == 1 else 's' }}{% endif %}{% if own and other %}, {% endif %}{% if other %}{{ other }} on other blogs{% endif %}</title>
+    {%- set href = '#y' ~ y if topic else (pathto(sp.own[y].docname) if own else pathto(ablog.archive.docname) ~ '#y' ~ y) %}
+    <a href="{{ href }}" tabindex="-1"><title>{{ y }}: {% if own %}{{ own }} {% if topic %}{{ topo_categories[topic.name].title|lower if topo_categories.get(topic.name) else '' }} {% endif %}post{{ '' if own == 1 else 's' }}{% endif %}{% if own and other %}, {% endif %}{% if other %}{{ other }} on other blogs{% endif %}</title>
       <rect class="topo-spark-hit" x="{{ x }}" y="0" width="{{ w + gap }}" height="{{ h }}"></rect>
       {%- if own %}{{ spark_bar('topo-spark-bar' ~ (' is-current' if current and y|string == current.name|string else ''), x, w, h - [bo, 2]|max, h, not other) }}{% endif %}
       {%- if other %}{{ spark_bar('topo-spark-other', x, w, h - bt, h - bo, true) }}{% endif %}
     </a>
     {%- else %}
-    <rect class="topo-spark-empty" x="{{ x }}" y="{{ h - 1 }}" width="{{ w }}" height="1"><title>{{ y }}: no posts</title></rect>
+    <rect class="topo-spark-empty" x="{{ x }}" y="{{ h - 1 }}" width="{{ w }}" height="1"><title>{{ y }}: no {% if topic and topo_categories.get(topic.name) %}{{ topo_categories[topic.name].title|lower }} {% endif %}posts</title></rect>
     {%- endif %}
     {%- endfor %}
     <text class="topo-spark-label" x="0" y="{{ h + 14 }}">{{ first }}</text>
