@@ -114,7 +114,7 @@ the route on a shaded relief map, its elevation profile, the passes, and the nig
        python3 scripts/photo_trips.py photo-places.json --nights john-muir-trail --write
 
    Or type them into ``trails.json`` by hand: ``{"night": 1, "date": "2026-07-01", "mile": 12}``,
-   or ``"town"`` instead of ``"mile"`` for a night off the trail.
+   or ``"town"`` instead of ``"mile"`` for a night off the trail (``"off": true`` if the town doesn't matter).
 4. Point the ``hikes.json`` entry's ``link`` at the page.
 
 Dependencies live in ``pyproject.toml`` and are pinned in ``uv.lock``; Read the Docs installs the ``docs`` group with uv.

@@ -127,7 +127,8 @@
     "name": "Wind River Range",
     "where": "Pinedale to the Popo Agie Wilderness, Wyoming",
     "note": "Two weeks in the Winds, partly on the Wind River High Route.",
-    "feature": true
+    "feature": true,
+    "link": "trails/wind-river-range"
   },
   {
     "year": "2016",

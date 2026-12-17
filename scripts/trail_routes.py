@@ -100,8 +100,13 @@ def load_graph(relations, join_m=JOIN_M):
                     edges.setdefault(a, {})[b] = d
                     edges.setdefault(b, {})[a] = d
                 ends.update((e["nodes"][0], e["nodes"][-1]))
-    # Mappers sometimes end a way a few metres from the next instead of on a shared node, as on
-    # the Carnic Alps route near Wolayersee; join a way's end to any node that close.
+    join_ends(nodes, edges, ends, join_m)
+    return nodes, edges, tags
+
+
+def join_ends(nodes, edges, ends, join_m):
+    """Mappers sometimes end a way a few metres from the next instead of on a shared node, as on
+    the Carnic Alps route near Wolayersee; join a way's end to any node that close."""
     cells = {}
     for n in edges:
         cells.setdefault((round(nodes[n][0] * 1000), round(nodes[n][1] * 1000)), []).append(n)
@@ -111,7 +116,6 @@ def load_graph(relations, join_m=JOIN_M):
             d = meters(nodes[n], nodes[m])
             if m != n and m not in edges[n] and d <= join_m:
                 edges[n][m] = edges[m][n] = d
-    return nodes, edges, tags
 
 
 def nearest(nodes, edges, point):

@@ -10,7 +10,7 @@
   <p class="topo-tl-meta"><a class="topo-kind topo-kind-{{ h.kind }}" href="{{ pathto('adventures') }}#{{ h.kind }}">{{ h.kind|replace("-", " ") }}</a>{{ h.when }}{% if h.where %} &middot; {{ h.where }}{% endif %}</p>
   {%- if h.note %}<p class="topo-trail-note">{{ h.note }}</p>{% endif %}
   {%- endif %}
-  <p class="topo-trail-facts">{{ trail.miles|round|int }} miles {% if trail.loop %}around the loop from {{ trail.start.name }}{% else %}from {{ trail.start.name }} to {{ trail.end.name }}{% endif %} on the mapped trail{% if trail.passes|length > 1 %}, over {{ trail.passes|length }} named passes. The highest is {{ trail.high.name }}, {{ feet(trail.high.feet) }} feet{% elif trail.high %}, over {{ trail.high.name }}, {{ feet(trail.high.feet) }} feet{% endif %}.
+  <p class="topo-trail-facts">{% if trail.source == "approximate" %}About {% endif %}{{ trail.miles|round|int }} miles {% if trail.loop %}around the loop from {{ trail.start.name }}{% else %}from {{ trail.start.name }} to {{ trail.end.name }}{% endif %}{% if trail.source == "approximate" %} along mapped trails{% else %} on the mapped trail{% endif %}{% if trail.passes|length > 1 %}, over {{ trail.passes|length }} named passes. The highest is {{ trail.high.name }}, {{ feet(trail.high.feet) }} feet{% elif trail.high %}, over {{ trail.high.name }}, {{ feet(trail.high.feet) }} feet{% endif %}.
     {%- if trail.map.spurs %} Side trips to {% for s in trail.map.spurs %}{{ s.name }}{% if loop.revindex == 2 %}{{ ',' if loop.length > 2 }} and {% elif not loop.last %}, {% endif %}{% endfor %}.{% endif %}</p>
 
   {#- The relief, route, and marks below are the map without JavaScript. With it, trail-map.js swaps in
@@ -109,7 +109,7 @@
         <li class="is-stop">{{ st.name }}{% if st.short %} ({{ st.short }}){% endif %} <span class="topo-trail-day-at">{{ st.note }}</span></li>
         {%- endfor %}
         {%- if d.night %}
-        <li class="is-night">{% if d.night.stop %}Night at {{ d.night.stop }}{% elif d.night.town %}Night in {{ d.night.town }}{% else %}Night at mile {{ d.night.mile }}{% endif %}</li>
+        <li class="is-night">{% if d.night.stop %}Night at {{ d.night.stop }}{% elif d.night.town %}Night in {{ d.night.town }}{% elif d.night.off %}Night off the trail{% else %}Night at mile {{ d.night.mile }}{% endif %}</li>
         {%- else %}
         <li class="is-end">Finished at {{ trail.end.name }}</li>
         {%- endif %}
@@ -147,5 +147,5 @@
     {%- if h.trip %}<a href="{{ pathto('adventures') }}#{{ h.trip }}">On the Adventures page &rarr;</a>{% endif %}
   </p>
   {%- endif %}
-  <p class="topo-trail-credit">{% if trail.source == "caminodecostarica.org" %}Route from the stage maps at <a href="https://caminodecostarica.org/discover/trail-stages/">caminodecostarica.org</a>; the boat ride along the canals isn't counted in the miles.{% else %}Route and pass elevations from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, under the ODbL.{% endif %} Terrain from {% if trail.abroad %}open elevation data{% else %}USGS 3DEP elevation data{% endif %}, via Terrain Tiles.</p>
+  <p class="topo-trail-credit">{% if trail.source == "approximate" %}The route is approximate: drawn along trails mapped in <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> between the places the photos show, where parts of the walk went cross-country.{% elif trail.source == "caminodecostarica.org" %}Route from the stage maps at <a href="https://caminodecostarica.org/discover/trail-stages/">caminodecostarica.org</a>; the boat ride along the canals isn't counted in the miles.{% else %}Route and pass elevations from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, under the ODbL.{% endif %} Terrain from {% if trail.abroad %}open elevation data{% else %}USGS 3DEP elevation data{% endif %}, via Terrain Tiles.</p>
 </div>

@@ -1,5 +1,114 @@
 [
   {
+    "slug": "wind-river-range",
+    "entry": "Wind River Range",
+    "year": "2016",
+    "line": "scripts/routes/wind-river-range.json",
+    "source": "approximate",
+    "bbox": [
+      42.6,
+      -109.95,
+      43.35,
+      -109.0
+    ],
+    "sections": [
+      [
+        {
+          "name": "Green River Lakes",
+          "lat": 43.3121,
+          "lon": -109.8622
+        },
+        {
+          "name": "Clark Lake",
+          "lat": 43.179,
+          "lon": -109.7664
+        },
+        {
+          "name": "Knapsack Col",
+          "lat": 43.1543,
+          "lon": -109.6616
+        },
+        {
+          "name": "Tommy Lake",
+          "lat": 43.0438,
+          "lon": -109.6206
+        },
+        {
+          "name": "Pipestone Lakes",
+          "lat": 42.9189,
+          "lon": -109.4707
+        },
+        {
+          "name": "Skull Lake",
+          "lat": 42.8138,
+          "lon": -109.293
+        },
+        {
+          "name": "North Lake",
+          "lat": 42.7557,
+          "lon": -109.2064
+        },
+        {
+          "name": "Big Sandy Trailhead",
+          "lat": 42.6884,
+          "lon": -109.2708
+        }
+      ],
+      [
+        {
+          "name": "Big Sandy Trailhead",
+          "lat": 42.6884,
+          "lon": -109.2708
+        },
+        {
+          "name": "Clear Lake",
+          "lat": 42.7356,
+          "lon": -109.1841
+        },
+        {
+          "name": "Tayo Lake",
+          "lat": 42.6835,
+          "lon": -109.119
+        },
+        {
+          "name": "Basco Lake",
+          "lat": 42.6763,
+          "lon": -109.0477
+        },
+        {
+          "name": "Shelf Lake",
+          "lat": 42.7829,
+          "lon": -109.1145
+        },
+        {
+          "name": "Valentine Lake",
+          "lat": 42.8342,
+          "lon": -109.2033
+        },
+        {
+          "name": "Mirror Lake",
+          "lat": 42.7473,
+          "lon": -109.2832
+        },
+        {
+          "name": "Big Sandy Trailhead",
+          "lat": 42.6884,
+          "lon": -109.2708
+        }
+      ]
+    ],
+    "start": {
+      "name": "Green River Lakes",
+      "lat": 43.3121,
+      "lon": -109.8622
+    },
+    "end": {
+      "name": "Big Sandy Trailhead",
+      "lat": 42.6884,
+      "lon": -109.2708
+    }
+  },
+  {
     "slug": "john-muir-trail",
     "entry": "John Muir Trail",
     "year": "2026",
@@ -260,7 +369,84 @@
       "name": "Spooner Summit",
       "lat": 39.1045,
       "lon": -119.8969
-    }
+    },
+    "nights": [
+      {
+        "night": 1,
+        "date": "2024-08-17",
+        "mile": 12
+      },
+      {
+        "night": 2,
+        "date": "2024-08-18",
+        "mile": 26
+      },
+      {
+        "night": 3,
+        "date": "2024-08-19",
+        "mile": 38
+      },
+      {
+        "night": 4,
+        "date": "2024-08-20",
+        "mile": 53
+      },
+      {
+        "night": 5,
+        "date": "2024-08-21",
+        "off": true
+      },
+      {
+        "night": 6,
+        "date": "2024-08-22",
+        "off": true
+      },
+      {
+        "night": 7,
+        "date": "2024-08-23",
+        "off": true
+      },
+      {
+        "night": 8,
+        "date": "2024-08-24",
+        "off": true
+      },
+      {
+        "night": 9,
+        "date": "2024-08-25",
+        "mile": 68
+      },
+      {
+        "night": 10,
+        "date": "2024-08-26",
+        "mile": 78
+      },
+      {
+        "night": 11,
+        "date": "2024-08-27",
+        "mile": 91
+      },
+      {
+        "night": 12,
+        "date": "2024-08-28",
+        "mile": 104
+      },
+      {
+        "night": 13,
+        "date": "2024-08-29",
+        "mile": 130
+      },
+      {
+        "night": 14,
+        "date": "2024-08-30",
+        "mile": 145
+      },
+      {
+        "night": 15,
+        "date": "2024-08-31",
+        "mile": 159
+      }
+    ]
   },
   {
     "slug": "carnic-alps-high-route",
@@ -323,7 +509,79 @@
       "lat": 9.4319,
       "lon": -84.1652
     },
-    "post": "blog/2025/apr/29/camino-de-costa-rica-recap"
+    "post": "blog/2025/apr/29/camino-de-costa-rica-recap",
+    "nights": [
+      {
+        "night": 1,
+        "date": "2025-04-08",
+        "mile": 2
+      },
+      {
+        "night": 2,
+        "date": "2025-04-09",
+        "mile": 3
+      },
+      {
+        "night": 3,
+        "date": "2025-04-10",
+        "mile": 17
+      },
+      {
+        "night": 4,
+        "date": "2025-04-11",
+        "mile": 28
+      },
+      {
+        "night": 5,
+        "date": "2025-04-12",
+        "mile": 37
+      },
+      {
+        "night": 6,
+        "date": "2025-04-13",
+        "mile": 40
+      },
+      {
+        "night": 7,
+        "date": "2025-04-14",
+        "mile": 52
+      },
+      {
+        "night": 8,
+        "date": "2025-04-15",
+        "mile": 62
+      },
+      {
+        "night": 9,
+        "date": "2025-04-16",
+        "mile": 80
+      },
+      {
+        "night": 10,
+        "date": "2025-04-17",
+        "mile": 86
+      },
+      {
+        "night": 11,
+        "date": "2025-04-18",
+        "mile": 99
+      },
+      {
+        "night": 12,
+        "date": "2025-04-19",
+        "mile": 110
+      },
+      {
+        "night": 13,
+        "date": "2025-04-20",
+        "mile": 127
+      },
+      {
+        "night": 14,
+        "date": "2025-04-21",
+        "mile": 140
+      }
+    ]
   },
   {
     "slug": "camino-del-norte",
