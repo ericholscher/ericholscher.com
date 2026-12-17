@@ -248,6 +248,25 @@ def nights(args, photos):
         print(f"Wrote {len(out)} nights to {args.trails}", file=sys.stderr)
 
 
+def walk_days(args, photos):
+    """Each day from --days FROM TO: its photo count, towns, and where its first and last photos were.
+
+    For working out a walk's start, direction, and route before it has a trail page. Places are
+    rounded to 0.01 degrees (about a kilometre) and only printed, never written to the repo.
+    """
+    start, end = args.days
+    days = collections.defaultdict(list)
+    for p in photos:
+        c, when = coords(p), p.get("date") or ""
+        if c and start <= when[:10] <= end:
+            days[when[:10]].append((when, c, place_names(p)[0].get("town", "")))
+    for d in sorted(days):
+        pts = sorted(days[d])
+        towns = list(dict.fromkeys(t for _, _, t in pts if t))
+        first, last = pts[0][1], pts[-1][1]
+        print(f"{d}  {len(pts):>4}  first {first[0]:.2f},{first[1]:.2f}  last {last[0]:.2f},{last[1]:.2f}  {'; '.join(towns[:4])}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("export", help="JSON written by `osxphotos query --json`")
@@ -270,12 +289,15 @@ def main():
     ap.add_argument("--trails", default="site/_data/trails.json", help="with --nights, the trails (default site/_data/trails.json)")
     ap.add_argument("--trail-routes", default="site/_data/trail_routes.json", help="with --nights, their routes")
     ap.add_argument("--write", action="store_true", help="with --nights, write the nights into --trails")
+    ap.add_argument("--days", nargs=2, metavar=("FROM", "TO"), help="list each day's towns and rough first and last places, for working out a route")
     args = ap.parse_args()
 
     with open(args.export) as f:
         photos = json.load(f)
     if args.nights:
         return nights(args, photos)
+    if args.days:
+        return walk_days(args, photos)
     skip = [(h, args.home_radius) for h in load_homes(args.homes)]
     near, skip_names = load_skips(args.skip, args.home_radius)
     skip += near
