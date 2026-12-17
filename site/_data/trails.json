@@ -616,6 +616,11 @@
         "night": 5,
         "date": "2025-08-22",
         "mile": 26
+      },
+      {
+        "night": 6,
+        "date": "2025-08-23",
+        "mile": 35
       }
     ],
     "photos": [
@@ -651,11 +656,23 @@
       },
       {
         "file": "carnic-alps-high-route-07.jpg",
-        "date": "2025-08-23"
+        "date": "2025-08-23",
+        "mile": 35
       },
       {
         "file": "carnic-alps-high-route-08.jpg",
-        "date": "2025-08-23"
+        "date": "2025-08-23",
+        "mile": 35
+      },
+      {
+        "file": "carnic-alps-high-route-09.jpg",
+        "date": "2025-08-24",
+        "mile": 35
+      },
+      {
+        "file": "carnic-alps-high-route-10.jpg",
+        "date": "2025-08-24",
+        "mile": 35
       }
     ]
   },
