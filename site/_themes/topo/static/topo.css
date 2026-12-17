@@ -721,7 +721,7 @@ html.topo-map-open, html.topo-map-open body { overflow: hidden; }
 .topo-trail-day-items .is-spur::before { width: 11px; border-top: 2px dashed var(--sign); top: .75em; }
 .topo-trail-day-at { font-family: var(--sans); font-size: 14px; color: var(--muted); margin-left: 4px; }
 .body .topo-trail-day-photos { grid-column: 2; grid-row: 1 / span 2; margin: 0; display: flex; gap: 6px; }
-.body .topo-trail-day-photos img { display: block; width: 72px; height: 54px; object-fit: cover; margin: 0; border: 1px solid var(--rule-strong); border-radius: 2px; }
+.body .topo-trail-day-photos img { display: block; width: 72px; height: 54px !important; object-fit: cover; margin: 0; border: 1px solid var(--rule-strong); border-radius: 2px; }
 @media (max-width: 560px) {
   .body .topo-trail-day { grid-template-columns: minmax(0, 1fr); }
   .body .topo-trail-day-photos { grid-column: 1; grid-row: auto; margin-top: 8px; }

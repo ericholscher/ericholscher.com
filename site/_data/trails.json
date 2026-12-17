@@ -106,7 +106,81 @@
       "name": "Big Sandy Trailhead",
       "lat": 42.6884,
       "lon": -109.2708
-    }
+    },
+    "nights": [
+      {
+        "night": 1,
+        "date": "2016-07-31",
+        "mile": 13
+      },
+      {
+        "night": 2,
+        "date": "2016-08-01",
+        "mile": 25
+      },
+      {
+        "night": 3,
+        "date": "2016-08-02",
+        "mile": 34
+      },
+      {
+        "night": 4,
+        "date": "2016-08-03",
+        "mile": 49
+      },
+      {
+        "night": 5,
+        "date": "2016-08-04",
+        "mile": 64
+      },
+      {
+        "night": 6,
+        "date": "2016-08-05",
+        "mile": 74
+      },
+      {
+        "night": 7,
+        "date": "2016-08-06",
+        "mile": 87
+      },
+      {
+        "night": 8,
+        "date": "2016-08-07",
+        "mile": 87
+      },
+      {
+        "night": 9,
+        "date": "2016-08-08",
+        "mile": 103
+      },
+      {
+        "night": 10,
+        "date": "2016-08-09",
+        "mile": 108
+      },
+      {
+        "night": 11,
+        "date": "2016-08-10",
+        "mile": 127
+      },
+      {
+        "night": 12,
+        "date": "2016-08-11",
+        "mile": 137
+      },
+      {
+        "night": 13,
+        "date": "2016-08-12",
+        "mile": 148
+      }
+    ],
+    "photos": [
+      {
+        "file": "wind-river-range-01.jpg",
+        "date": "2016-08-04",
+        "mile": 64
+      }
+    ]
   },
   {
     "slug": "john-muir-trail",
@@ -446,6 +520,58 @@
         "date": "2024-08-31",
         "mile": 159
       }
+    ],
+    "photos": [
+      {
+        "file": "tahoe-rim-trail-01.jpg",
+        "date": "2024-08-17",
+        "mile": 12
+      },
+      {
+        "file": "tahoe-rim-trail-02.jpg",
+        "date": "2024-08-17",
+        "mile": 12
+      },
+      {
+        "file": "tahoe-rim-trail-03.jpg",
+        "date": "2024-08-18",
+        "mile": 26
+      },
+      {
+        "file": "tahoe-rim-trail-04.jpg",
+        "date": "2024-08-18",
+        "mile": 26
+      },
+      {
+        "file": "tahoe-rim-trail-05.jpg",
+        "date": "2024-08-20",
+        "mile": 53
+      },
+      {
+        "file": "tahoe-rim-trail-06.jpg",
+        "date": "2024-08-20",
+        "mile": 53
+      },
+      {
+        "file": "tahoe-rim-trail-07.jpg",
+        "date": "2024-08-20",
+        "mile": 53
+      },
+      {
+        "file": "tahoe-rim-trail-08.jpg",
+        "date": "2024-08-20",
+        "mile": 53
+      },
+      {
+        "file": "tahoe-rim-trail-09.jpg",
+        "date": "2024-08-25",
+        "mile": 68
+      },
+      {
+        "file": "tahoe-rim-trail-10.jpg",
+        "date": "2024-08-26",
+        "mile": 78
+      }
     ]
   },
   {
@@ -490,6 +616,46 @@
         "night": 5,
         "date": "2025-08-22",
         "mile": 26
+      }
+    ],
+    "photos": [
+      {
+        "file": "carnic-alps-high-route-01.jpg",
+        "date": "2025-08-18",
+        "mile": 5
+      },
+      {
+        "file": "carnic-alps-high-route-02.jpg",
+        "date": "2025-08-19",
+        "mile": 14
+      },
+      {
+        "file": "carnic-alps-high-route-03.jpg",
+        "date": "2025-08-19",
+        "mile": 14
+      },
+      {
+        "file": "carnic-alps-high-route-04.jpg",
+        "date": "2025-08-22",
+        "mile": 26
+      },
+      {
+        "file": "carnic-alps-high-route-05.jpg",
+        "date": "2025-08-22",
+        "mile": 26
+      },
+      {
+        "file": "carnic-alps-high-route-06.jpg",
+        "date": "2025-08-22",
+        "mile": 26
+      },
+      {
+        "file": "carnic-alps-high-route-07.jpg",
+        "date": "2025-08-23"
+      },
+      {
+        "file": "carnic-alps-high-route-08.jpg",
+        "date": "2025-08-23"
       }
     ]
   },
@@ -581,6 +747,56 @@
         "date": "2025-04-21",
         "mile": 140
       }
+    ],
+    "photos": [
+      {
+        "file": "camino-de-costa-rica-01.jpg",
+        "date": "2025-04-08",
+        "mile": 2
+      },
+      {
+        "file": "camino-de-costa-rica-02.jpg",
+        "date": "2025-04-10",
+        "mile": 17
+      },
+      {
+        "file": "camino-de-costa-rica-03.jpg",
+        "date": "2025-04-11",
+        "mile": 28
+      },
+      {
+        "file": "camino-de-costa-rica-04.jpg",
+        "date": "2025-04-12",
+        "mile": 37
+      },
+      {
+        "file": "camino-de-costa-rica-05.jpg",
+        "date": "2025-04-15",
+        "mile": 62
+      },
+      {
+        "file": "camino-de-costa-rica-06.jpg",
+        "date": "2025-04-17",
+        "mile": 86
+      },
+      {
+        "file": "camino-de-costa-rica-07.jpg",
+        "date": "2025-04-19",
+        "mile": 110
+      },
+      {
+        "file": "camino-de-costa-rica-08.jpg",
+        "date": "2025-04-20",
+        "mile": 127
+      },
+      {
+        "file": "camino-de-costa-rica-09.jpg",
+        "date": "2025-04-22"
+      },
+      {
+        "file": "camino-de-costa-rica-10.jpg",
+        "date": "2025-04-22"
+      }
     ]
   },
   {
@@ -656,6 +872,57 @@
         "night": 11,
         "date": "2026-06-14",
         "mile": 162
+      }
+    ],
+    "photos": [
+      {
+        "file": "camino-del-norte-01.jpg",
+        "date": "2026-06-05",
+        "mile": 15
+      },
+      {
+        "file": "camino-del-norte-02.jpg",
+        "date": "2026-06-05",
+        "mile": 15
+      },
+      {
+        "file": "camino-del-norte-03.jpg",
+        "date": "2026-06-06",
+        "mile": 29
+      },
+      {
+        "file": "camino-del-norte-04.jpg",
+        "date": "2026-06-07",
+        "mile": 46
+      },
+      {
+        "file": "camino-del-norte-05.jpg",
+        "date": "2026-06-07",
+        "mile": 46
+      },
+      {
+        "file": "camino-del-norte-06.jpg",
+        "date": "2026-06-09",
+        "mile": 78
+      },
+      {
+        "file": "camino-del-norte-07.jpg",
+        "date": "2026-06-12",
+        "mile": 128
+      },
+      {
+        "file": "camino-del-norte-08.jpg",
+        "date": "2026-06-13",
+        "mile": 141
+      },
+      {
+        "file": "camino-del-norte-09.jpg",
+        "date": "2026-06-14",
+        "mile": 162
+      },
+      {
+        "file": "camino-del-norte-10.jpg",
+        "date": "2026-06-15"
       }
     ]
   }
