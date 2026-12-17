@@ -361,7 +361,8 @@
     "name": "Tahoe Rim Trail",
     "where": "California and Nevada",
     "note": "The full loop over 16 days, with Meredith.",
-    "feature": true
+    "feature": true,
+    "link": "trails/tahoe-rim-trail"
   },
   {
     "year": "2024",
@@ -386,7 +387,7 @@
     "name": "Camino de Costa Rica",
     "where": "Caribbean coast to the Pacific",
     "note": "165 miles and 30,000 feet of climbing in 14 days, unguided.",
-    "link": "blog/2025/apr/29/camino-de-costa-rica-recap",
+    "link": "trails/camino-de-costa-rica",
     "feature": true
   },
   {

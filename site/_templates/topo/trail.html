@@ -10,7 +10,7 @@
   <p class="topo-tl-meta"><a class="topo-kind topo-kind-{{ h.kind }}" href="{{ pathto('adventures') }}#{{ h.kind }}">{{ h.kind|replace("-", " ") }}</a>{{ h.when }}{% if h.where %} &middot; {{ h.where }}{% endif %}</p>
   {%- if h.note %}<p class="topo-trail-note">{{ h.note }}</p>{% endif %}
   {%- endif %}
-  <p class="topo-trail-facts">{{ trail.miles|round|int }} miles from {{ trail.start.name }} to {{ trail.end.name }} on the mapped trail{% if trail.passes|length > 1 %}, over {{ trail.passes|length }} named passes. The highest is {{ trail.high.name }}, {{ feet(trail.high.feet) }} feet{% elif trail.high %}, over {{ trail.high.name }}, {{ feet(trail.high.feet) }} feet{% endif %}.
+  <p class="topo-trail-facts">{{ trail.miles|round|int }} miles {% if trail.loop %}around the loop from {{ trail.start.name }}{% else %}from {{ trail.start.name }} to {{ trail.end.name }}{% endif %} on the mapped trail{% if trail.passes|length > 1 %}, over {{ trail.passes|length }} named passes. The highest is {{ trail.high.name }}, {{ feet(trail.high.feet) }} feet{% elif trail.high %}, over {{ trail.high.name }}, {{ feet(trail.high.feet) }} feet{% endif %}.
     {%- if trail.map.spurs %} Side trips to {% for s in trail.map.spurs %}{{ s.name }}{% if loop.revindex == 2 %}{{ ',' if loop.length > 2 }} and {% elif not loop.last %}, {% endif %}{% endfor %}.{% endif %}</p>
 
   {#- The relief, route, and marks below are the map without JavaScript. With it, trail-map.js swaps in
@@ -44,7 +44,9 @@
       <li class="topo-trail-place is-spur is-{{ s.side }}" style="left: {{ s.left }}%; top: {{ s.top }}%">{{ s.name }}</li>
       {%- endfor %}
       <li class="topo-trail-place is-end is-{{ trail.start.side }}" style="left: {{ trail.start.left }}%; top: {{ trail.start.top }}%">{{ trail.start.name }}</li>
+      {%- if not trail.loop %}
       <li class="topo-trail-place is-end is-{{ trail.end.side }}" style="left: {{ trail.end.left }}%; top: {{ trail.end.top }}%">{{ trail.end.name }}</li>
+      {%- endif %}
     </ul>
     </div>
     <script type="application/json" class="topo-trail-data">{{ trail.geo|tojson }}</script>
@@ -141,8 +143,9 @@
 
   {%- if h %}
   <p class="topo-trail-links">
+    {%- if trail.post %}<a href="{{ pathto(trail.post) }}">The recap post &rarr;</a>{% endif %}
     {%- if h.trip %}<a href="{{ pathto('adventures') }}#{{ h.trip }}">On the Adventures page &rarr;</a>{% endif %}
   </p>
   {%- endif %}
-  <p class="topo-trail-credit">Route and pass elevations from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, under the ODbL. Terrain from USGS 3DEP elevation data, via Terrain Tiles.</p>
+  <p class="topo-trail-credit">{% if trail.source == "caminodecostarica.org" %}Route from the stage maps at <a href="https://caminodecostarica.org/discover/trail-stages/">caminodecostarica.org</a>; the boat ride along the canals isn't counted in the miles.{% else %}Route and pass elevations from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, under the ODbL.{% endif %} Terrain from {% if trail.abroad %}open elevation data{% else %}USGS 3DEP elevation data{% endif %}, via Terrain Tiles.</p>
 </div>

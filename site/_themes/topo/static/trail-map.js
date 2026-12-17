@@ -139,7 +139,7 @@
       },
       stops: { type: 'geojson', data: collection((data.stops || []).map(function (s) { return pointFeature(s.lon, s.lat, s); })) },
       ends: {
-        type: 'geojson', data: collection([data.start, data.end].map(function (e) { return pointFeature(e.lon, e.lat, { name: e.name }); }))
+        type: 'geojson', data: collection([data.start, data.end].filter(Boolean).map(function (e) { return pointFeature(e.lon, e.lat, { name: e.name }); }))
       }
     },
     layers: [

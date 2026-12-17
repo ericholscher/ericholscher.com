@@ -232,6 +232,37 @@
     ]
   },
   {
+    "slug": "tahoe-rim-trail",
+    "entry": "Tahoe Rim Trail",
+    "year": "2024",
+    "relations": [
+      3094865
+    ],
+    "join_m": 40,
+    "start": {
+      "name": "Spooner Summit",
+      "lat": 39.1045,
+      "lon": -119.8969
+    },
+    "via": [
+      {
+        "name": "Echo Summit",
+        "lat": 38.812,
+        "lon": -120.034
+      },
+      {
+        "name": "Tahoe City",
+        "lat": 39.168,
+        "lon": -120.145
+      }
+    ],
+    "end": {
+      "name": "Spooner Summit",
+      "lat": 39.1045,
+      "lon": -119.8969
+    }
+  },
+  {
     "slug": "carnic-alps-high-route",
     "entry": "Carnic Alps High Route",
     "year": "2025",
@@ -247,7 +278,52 @@
       "name": "Wolayersee",
       "lat": 46.6115,
       "lon": 12.872
-    }
+    },
+    "nights": [
+      {
+        "night": 1,
+        "date": "2025-08-18",
+        "mile": 5
+      },
+      {
+        "night": 2,
+        "date": "2025-08-19",
+        "mile": 14
+      },
+      {
+        "night": 3,
+        "date": "2025-08-20",
+        "mile": 15
+      },
+      {
+        "night": 4,
+        "date": "2025-08-21",
+        "mile": 15
+      },
+      {
+        "night": 5,
+        "date": "2025-08-22",
+        "mile": 26
+      }
+    ]
+  },
+  {
+    "slug": "camino-de-costa-rica",
+    "entry": "Camino de Costa Rica",
+    "year": "2025",
+    "line": "scripts/routes/camino-de-costa-rica.json",
+    "source": "caminodecostarica.org",
+    "start": {
+      "name": "Parismina",
+      "lat": 10.3054,
+      "lon": -83.3521
+    },
+    "end": {
+      "name": "Quepos",
+      "lat": 9.4319,
+      "lon": -84.1652
+    },
+    "post": "blog/2025/apr/29/camino-de-costa-rica-recap"
   },
   {
     "slug": "camino-del-norte",
@@ -266,6 +342,63 @@
       "name": "Santander",
       "lat": 43.4623,
       "lon": -3.81
-    }
+    },
+    "nights": [
+      {
+        "night": 1,
+        "date": "2026-06-04",
+        "mile": 1
+      },
+      {
+        "night": 2,
+        "date": "2026-06-05",
+        "mile": 15
+      },
+      {
+        "night": 3,
+        "date": "2026-06-06",
+        "mile": 29
+      },
+      {
+        "night": 4,
+        "date": "2026-06-07",
+        "mile": 46
+      },
+      {
+        "night": 5,
+        "date": "2026-06-08",
+        "mile": 63
+      },
+      {
+        "night": 6,
+        "date": "2026-06-09",
+        "mile": 78
+      },
+      {
+        "night": 7,
+        "date": "2026-06-10",
+        "mile": 94
+      },
+      {
+        "night": 8,
+        "date": "2026-06-11",
+        "mile": 113
+      },
+      {
+        "night": 9,
+        "date": "2026-06-12",
+        "mile": 128
+      },
+      {
+        "night": 10,
+        "date": "2026-06-13",
+        "mile": 141
+      },
+      {
+        "night": 11,
+        "date": "2026-06-14",
+        "mile": 162
+      }
+    ]
   }
 ]

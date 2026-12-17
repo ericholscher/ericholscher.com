@@ -4,7 +4,7 @@ Each trail in site/_data/trails.json names the OpenStreetMap route relations it 
 the walk started and ended. The script downloads those relations, joins their ways into one graph,
 and takes the shortest path along them from the start to the end, so a walk that began partway
 along a trail (the JMT from Cottonwood Pass, on the PCT) or followed two of them comes out as one
-line. "spurs" are side trips drawn on the map but not counted, like the JMT's last miles up Mount
+line; "via" points set the way round a loop. "spurs" are side trips drawn on the map but not counted, like the JMT's last miles up Mount
 Whitney; a spur's own "relations" are the trails it takes off the route.
 
 The route is the public trail, never a GPS track, so nothing here comes from Eric's own photos or
@@ -52,7 +52,7 @@ SUN = (315, 40)  # azimuth and altitude, in degrees: light from the northwest, a
 PAPER, SHADOW, SUNLIT = (0xF2, 0xEB, 0xDC), (0xA8, 0x98, 0x76), (0xFB, 0xF7, 0xEE)
 STEP = 0.25  # miles between points on the route
 SNAP_KM = 0.5  # a start, end, or spur must be this close to the trail
-JOIN_M = 20  # way ends this close are joined, for small gaps in the mapping
+JOIN_M = 20  # way ends this close are joined, for gaps in the mapping; a trail's "join_m" can widen it
 PASS_KM = 0.15  # a named pass within this of the route is on it
 METERS_PER_MILE = 1609.344
 EARTH = 6_371_000
@@ -75,7 +75,7 @@ def meters(a, b):
     return EARTH * 2 * math.asin(math.sqrt(h))
 
 
-def load_graph(relations):
+def load_graph(relations, join_m=JOIN_M):
     """Every node on the relations' ways, and which nodes each one connects to, with distances."""
     nodes, edges, tags, ends = {}, {}, {}, set()
     relations, seen = list(relations), set()
@@ -109,7 +109,7 @@ def load_graph(relations):
         cy, cx = round(nodes[n][0] * 1000), round(nodes[n][1] * 1000)
         for m in (m for dy in (-1, 0, 1) for dx in (-1, 0, 1) for m in cells.get((cy + dy, cx + dx), [])):
             d = meters(nodes[n], nodes[m])
-            if m != n and m not in edges[n] and d <= JOIN_M:
+            if m != n and m not in edges[n] and d <= join_m:
                 edges[n][m] = edges[m][n] = d
     return nodes, edges, tags
 
@@ -218,17 +218,37 @@ def coords(p, digits=5):
     return [round(p[0], digits), round(p[1], digits)]
 
 
-def trace(trail):
-    nodes, edges, tags = load_graph(trail["relations"])
+def osm_route(trail):
+    """The trail's nodes, edges, and tags from OpenStreetMap, and its route along them as node ids."""
+    nodes, edges, tags = load_graph(trail["relations"], trail.get("join_m", JOIN_M))
     start = nearest(nodes, edges, (trail["start"]["lat"], trail["start"]["lon"]))
     end = nearest(nodes, edges, (trail["end"]["lat"], trail["end"]["lon"]))
-    route = shortest_path(edges, start, [end])
-    line = [nodes[n] for n in route]
-    points, total = resample(line, STEP * METERS_PER_MILE)
-    track = []
-    for i, p in enumerate(points):
-        mile = total / METERS_PER_MILE if i == len(points) - 1 else i * STEP
-        track.append([round(mile, 2), *coords(p), round(elevation(*p) * 3.28084)])
+    # "via" points set the way round a loop like the Tahoe Rim Trail, where the start is the end:
+    # each leg is the shortest way to the next point.
+    stops = [nearest(nodes, edges, (v["lat"], v["lon"])) for v in trail.get("via", [])] + [end]
+    route = [start]
+    for stop in stops:
+        route += shortest_path(edges, route[-1], [stop])[1:]
+    return nodes, edges, tags, route
+
+
+def trace(trail):
+    if "line" in trail:
+        # A route that isn't in OpenStreetMap, from a file of lines (see costa_rica_route.py). The
+        # gaps between lines, like a boat ride, are drawn but not counted in the miles.
+        nodes, edges, tags, route = {}, {}, {}, []
+        lines = json.loads((ROOT / trail["line"]).read_text())
+    else:
+        nodes, edges, tags, route = osm_route(trail)
+        lines = [[nodes[n] for n in route]]
+    track, total = [], 0.0
+    for line in lines:
+        points, length = resample(line, STEP * METERS_PER_MILE)
+        for i, p in enumerate(points):
+            mile = (total + (length if i == len(points) - 1 else i * STEP * METERS_PER_MILE)) / METERS_PER_MILE
+            track.append([round(mile, 2), *coords(p), round(elevation(*p) * 3.28084)])
+        total += length
+    points = [(q[1], q[2]) for q in track]
 
     # Named passes within reach of the route, at the mile nearest them.
     on_route = set(route)

@@ -729,7 +729,8 @@ html.topo-map-open, html.topo-map-open body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .body .topo-trail-day { transition: none; } }
 .topo-trail-plot-band { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--blaze) 16%, transparent); border-left: 1px solid var(--blaze); border-right: 1px solid var(--blaze); pointer-events: none; }
 .topo-trail-plot-band[hidden] { display: none; }
-.body .topo-trail-credit, .topo-trail-credit { font-size: 13px; color: var(--muted); max-width: var(--measure); }
+.topo-trail-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.body .topo-trail-credit, .topo-trail-credit { font-size: 14px; color: var(--muted); max-width: var(--measure); }
 .topo-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* On a phone the pass names would crowd the profile; they're in the table below. */
 @media (max-width: 640px) {

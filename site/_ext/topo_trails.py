@@ -143,8 +143,10 @@ def view(trail, route, hike):
     tick = next(t for t in (50, 25, 10, 5) if miles / t >= 4 or t == 5)
     ticks = [{"mile": m, "pct": round(100 * m / miles, 2)} for m in range(0, int(miles), tick)]
 
+    # A named "pass" under 1,000 feet, like the Camino del Norte's Alto del Portillo, is a rise on a
+    # coastal walk, not a pass worth listing.
     passes = []
-    for p in route["passes"]:
+    for p in (p for p in route["passes"] if (p["feet"] or 1000) >= 1000):
         here = at_mile(p["mile"])
         passes.append({**p, **here, "feet": p["feet"] or here["feet"]})
     high = max(passes, key=lambda p: p["feet"], default=None)
@@ -180,6 +182,11 @@ def view(trail, route, hike):
     days = itinerary(trail, miles, passes, nights, photos, spurs, stops)
     return {
         "slug": trail["slug"],
+        "source": trail.get("source", "openstreetmap"),
+        "post": trail.get("post"),
+        "loop": trail["start"]["name"] == trail["end"]["name"],
+        # Terrain Tiles use USGS 3DEP only in the US; elsewhere it's SRTM and other open data.
+        "abroad": not (24 < track[0][1] < 50 and -125 < track[0][2] < -66),
         "hike": hike,
         "miles": miles,
         "start": {"name": trail["start"]["name"], **on_map(first[2], first[1], trail["start"].get("label")), "feet": first[3]},
@@ -210,7 +217,7 @@ def view(trail, route, hike):
                        for p in photos],
             "stops": [{"name": st["name"], "note": st["note"], "lon": st["lon"], "lat": st["lat"]} for st in stops],
             "start": {"name": trail["start"]["name"], "lon": first[2], "lat": first[1]},
-            "end": {"name": trail["end"]["name"], "lon": last[2], "lat": last[1]},
+            "end": None if trail["start"]["name"] == trail["end"]["name"] else {"name": trail["end"]["name"], "lon": last[2], "lat": last[1]},
         },
     }
 
