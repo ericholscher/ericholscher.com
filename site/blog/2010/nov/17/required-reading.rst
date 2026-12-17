@@ -1,5 +1,5 @@
 .. post:: 2010-11-17 20:38:47
-   :category: code
+   :category: personal
 
 Required Reading
 ================

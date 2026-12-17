@@ -51,7 +51,8 @@ PEAKS = [
     ("Three Fingered Jack", 44.4795, -121.8442),
     ("Mt. Jefferson", 44.6743, -121.7997),
 ]
-LABEL_CHAR_PX = 6.7  # IBM Plex Mono at 11px, for spotting labels that would collide
+LABEL_CHAR_PX = 6.7  # a generous width per character of the 12px Plex Sans labels, for spotting collisions
+LEADER_GAP = 4  # clear space between a lower-row label and an upper-row hairline passing beside it
 
 EARTH = 6_371_000
 REFRACTION = 0.13
@@ -147,16 +148,43 @@ def bearing_to(lat, lon):
 
 
 def labels(points):
-    """Each peak's x (as a percentage of the width), summit y, label row (so neighbors don't collide),
-    and where its label ends at full scale (so a narrow screen can drop labels it would cut off)."""
-    peaks, row_ends = [], [-1e9, -1e9]
+    """Each peak's x (as a percentage of the width) and summit y, with its label placed by place_labels."""
+    peaks = []
     for name, lat, lon in PEAKS:
         x = WIDTH * (bearing_to(lat, lon) - BEARINGS[0]) / (BEARINGS[1] - BEARINGS[0])
         y = min((py for px, py in points if abs(px - x) <= 6), default=HEIGHT)  # the summit near that bearing
-        half = len(name) * LABEL_CHAR_PX / 2 + 6
-        row = 0 if x - half > row_ends[0] else 1
-        row_ends[row] = x + half
-        peaks.append({"name": name, "x": round(100 * x / WIDTH, 2), "y": round(y, 1), "row": row, "right": round(x + half)})
+        peaks.append({"name": name, "x": round(100 * x / WIDTH, 2), "y": round(y, 1)})
+    return place_labels(peaks)
+
+
+def place_labels(peaks):
+    """Give each peak a label row (so neighbors don't collide), a sideways shift, and where its label ends
+    at full scale (so a narrow screen can drop labels it would cut off).
+
+    An upper-row label's hairline runs down through the lower row, so a lower-row label it would strike
+    through (North Sister, under Middle Sister's line) slides sideways until it clears the line, as far as
+    it can while still sitting over its own summit."""
+    row_ends = [-1e9, -1e9]
+    for peak in peaks:
+        x = WIDTH * peak["x"] / 100
+        half = len(peak["name"]) * LABEL_CHAR_PX / 2 + 6
+        peak["row"] = 0 if x - half > row_ends[0] else 1
+        peak["shift"] = 0
+        row_ends[peak["row"]] = x + half
+    leaders = [WIDTH * p["x"] / 100 for p in peaks if p["row"] == 0]
+    for peak in peaks:
+        if peak["row"] != 1:
+            continue
+        x = WIDTH * peak["x"] / 100
+        half = len(peak["name"]) * LABEL_CHAR_PX / 2
+        for line in leaders:
+            if abs(line - x) < half + LEADER_GAP:
+                # Move the near edge to just past the line, but keep the label over its own summit.
+                shift = line + LEADER_GAP + half - x if line < x else line - LEADER_GAP - half - x
+                peak["shift"] = round(max(-half + 8, min(half - 8, shift)))
+    for peak in peaks:
+        x = WIDTH * peak["x"] / 100 + peak["shift"]
+        peak["right"] = round(x + len(peak["name"]) * LABEL_CHAR_PX / 2 + 6)
     return peaks
 
 

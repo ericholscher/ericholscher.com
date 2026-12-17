@@ -1,5 +1,5 @@
 .. post:: 2010-11-03 20:45:00
-   :category: code
+   :category: open-source
 
 Django Testing Mailing List
 ===========================

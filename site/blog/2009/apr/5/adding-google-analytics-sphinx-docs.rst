@@ -1,5 +1,5 @@
 .. post:: 2009-04-05 10:12:42
-   :category: code
+   :category: documentation
 
 Adding Google Analytics to Sphinx Docs
 ======================================

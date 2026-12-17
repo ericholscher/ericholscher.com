@@ -41,6 +41,10 @@ Headless Chromium can't play H.264, so a video that "won't play" there is not a 
   - `sidebar/` has the sidebar blocks.
 - `redirects.yml` maps retired URLs to where they now forward. Read the Docs serves them; `.github/workflows/sync-redirects.yml` syncs the file with readthedocs-cli. Add redirects there, never in the Read the Docs dashboard, since the sync deletes anything not in the file. Until the `RTD_TOKEN` secret is added, the build also writes meta-refresh pages from this file.
 - `site/_data/favorites.yml` holds the favorite posts: each a post path and a hand-written summary. The `/favorite-posts/` page shows all of them, and the home page shows only the first `featured` few, with a link to the rest.
+- `site/_data/press.yml` lists press and other writers who covered or quoted Eric's posts, hand-written from each piece. A post shows its mentions under the tags, and the Interviews page lists them all. The build warns if an entry names a post that doesn't exist.
+- `site/_data/hn.yml` lists Hacker News threads (3 or more comments) about posts here, shown under each post. `scripts/hn_discussions.py` writes it from the HN search API; rerun it now and then.
+- `site/_data/mastodon.yml` maps each post to the Mastodon post where Eric shared it; the post's reply box then offers "discuss it on Mastodon". `scripts/mastodon_shares.py` writes it from his public fosstodon.org posts; rerun it after sharing a new post.
+- `.github/workflows/refresh-data.yml` reruns `company_posts.py`, `hn_discussions.py`, and `mastodon_shares.py` every Monday and opens a "Refresh outside data" PR when any of their files changed. It can also be run by hand from the Actions tab.
 - `site/_data/hikes.json` and `places.json` hold the Adventures timeline and map data. They are the source of truth for trips; edit them by hand.
 - `site/_data/trips.json` groups the places and `hikes.json` entries into trips (a region and season, like "Southeast Asia, winter 2026"). Europe gets its own trip for each year. The Adventures page is one list of these trips by year, built by `site/_ext/topo_trips.py`:
   - Every entry lands in exactly one trip. The `"home": true` trip ("Close to home") splits by year; an entry no trip names becomes a trip of its own.
@@ -58,13 +62,16 @@ Headless Chromium can't play H.264, so a video that "won't play" there is not a 
 The look is linen paper, umber ink, forest-green links, and public-land trail signage:
 
 - **Labels:** brown plaques with a gold inset line.
-- **Type:** Newsreader serif headings, with IBM Plex Sans and Plex Mono for text and labels.
+- **Type:** Newsreader serif headings, with IBM Plex Sans for text and labels. Plex Mono is for code only (an all-mono metadata layer read as a template look).
 - **Texture:** a public-domain USGS topo map behind the home intro.
 - **Footer:** a ridgeline above it: the Cascades from just east of Redmond, Bachelor to Jefferson with the Three Sisters, traced from real elevation data by `scripts/skyline.py`.
 
 Keep that identity. Work within the existing tokens in `topo.css` rather than adding colors.
 
-- **Section labels:** use `.topo-plaque` (the filled brown plaque) in the content. Sidebar labels (`.topo-side-label`) are lighter on purpose: umber small caps over a short gold rule, since Eric found plaques overbearing there.
+- **Layout:** the masthead, home intro, columns, and footer share one frame (`--frame` in `topo.css`), so wide screens center the page instead of leaving all the spare width on the right. Body text is 18px, capped at `--measure` (37em, about 75 characters a line); keep it within 45 to 80.
+- **Type sizes:** stick to the existing steps (serif headings 40/28/24/20/18, plus the home H1 and the wordmark; sans 18/17/16/15/14, plus 12 for the footer's peak labels, which collide at 14). Sizes 1px apart read as a mistake, not a level.
+- **Colors:** every color is a token on `:root`; don't add hex literals elsewhere.
+- **Section labels:** use `.topo-plaque` (the filled brown plaque) in the content, styled as a trailhead sign: bold all-caps Plex Sans with routed-letter shading, a dark edge, the gold inset line, and a bolt at each end. Sentence case made them look like buttons. Sidebar labels (`.topo-side-label`) are lighter on purpose: umber bold text over a short gold rule, since Eric found plaques overbearing there.
 - **Calls to action:** one pattern everywhere. A paper card with a forest top edge (`.topo-cta`) holds one primary `.topo-button`, optionally with a `.topo-button-quiet` beside it. Buttons are 44px tall.
 - **The mark:** a diamond blaze with the Newsreader pilcrow as a path, in `layout.html` and `_static/img/favicon.svg`.
   - The pilcrow is centered so its widest points (the flag at top right, the stem foot at bottom right, the bowl at top left) sit the same distance inside the gold line: `translate(20.882 42.118) scale(0.016)`. Centering its bounding box instead pushed the flag through the gold line.

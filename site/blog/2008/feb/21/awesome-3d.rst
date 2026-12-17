@@ -1,5 +1,5 @@
 .. post:: 2008-02-21 21:06:07
-   :category: code
+   :category: personal
 
 Awesome 3d
 ==========

@@ -1,5 +1,5 @@
 .. post:: 2009-03-12 07:18:27
-   :category: code
+   :category: community, open-source
 
 Google Summer of Code
 =====================

@@ -1,5 +1,5 @@
 .. post:: Jan 27, 2017
-   :category: code
+   :category: documentation
    :tags: self-documenting, docs, developers, software
 
 "My Code is Self-Documenting"

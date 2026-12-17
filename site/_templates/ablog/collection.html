@@ -1,6 +1,6 @@
 {#- Category, archive, and tag pages. Categories listed in topo_categories become landing pages. -#}
 {%- extends "page.html" %}
-{%- from "topo/entries.html" import entries, year_pager, year_sparkline with context %}
+{%- from "topo/entries.html" import entries, elsewhere_item, year_pager, year_sparkline with context %}
 {%- set is_category = collection.catalog.name == 'category' %}
 {%- set meta = topo_categories.get(collection.name) if is_category else None %}
 {%- set is_year = collection.catalog is defined and collection.catalog.name == 'archive' %}
@@ -9,6 +9,7 @@
   {%- if meta %}
   <h1>{{ meta.title }}</h1>
   <p class="topo-landing-intro">{{ meta.intro }}</p>
+  {{ year_sparkline(topic=collection) }}
   <div class="topo-recent-head"><h2>{{ collection|length }} post{% if collection|length != 1 %}s{% endif %}</h2></div>
   {%- elif is_year %}
   <h1>{{ collection }}</h1>
@@ -17,7 +18,14 @@
   {%- else %}
   <h1>{{ header }} {{ collection }}</h1>
   {%- endif %}
-  {{ entries(collection, pagename) }}
+  {{ entries(collection, pagename, year_ids=meta is not none) }}
+  {%- set elsewhere = topo_elsewhere|selectattr('date.year', 'equalto', collection.name|int)|list if is_year else [] %}
+  {%- if elsewhere %}
+  <section class="topo-elsewhere-year">
+    <div class="topo-recent-head"><h2>On other blogs</h2></div>
+    <ul class="topo-titles">{% for item in elsewhere %}{{ elsewhere_item(item) }}{% endfor %}</ul>
+  </section>
+  {%- endif %}
   {%- if is_year %}{{ year_pager(collection) }}{% endif %}
 </div>
 {%- endblock %}
