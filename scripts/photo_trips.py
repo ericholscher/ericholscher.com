@@ -51,6 +51,7 @@ site/_data/trails.json; no coordinates are printed or written:
 
     python3 scripts/photo_trips.py photo-places.json --nights john-muir-trail
     python3 scripts/photo_trips.py photo-places.json --nights john-muir-trail --write
+    python3 scripts/photo_trips.py photo-places.json --nights all
 
 Only dates, coordinates, place names, and scene labels are read. Filenames
 and people are ignored, and nothing leaves your machine.
@@ -282,7 +283,7 @@ def main():
     ap.add_argument("--min-photos", type=int, default=5, help="drop trips with fewer photos (default 5)")
     ap.add_argument("--outdoor-only", action="store_true", help="keep trips that look outdoorsy")
     ap.add_argument("--year", help="only trips starting in this year")
-    ap.add_argument("--nights", metavar="SLUG", help="find each night on this trail from trails.json instead of listing trips")
+    ap.add_argument("--nights", metavar="SLUG", help="find each night on this trail from trails.json (or 'all' of them) instead of listing trips")
     ap.add_argument("--trail-km", type=float, default=2, help="with --nights, photos this close to the trail find the walk's days (default 2)")
     ap.add_argument("--town-km", type=float, default=8,
                     help="with --nights, a night this far off the trail is named for its town instead of a mile (default 8)")
@@ -294,6 +295,14 @@ def main():
 
     with open(args.export) as f:
         photos = json.load(f)
+    if args.nights == "all":
+        for slug in (t["slug"] for t in json.loads(open(args.trails).read())):
+            args.nights = slug
+            try:
+                nights(args, photos)
+            except SystemExit as e:
+                print(e, file=sys.stderr)
+        return
     if args.nights:
         return nights(args, photos)
     if args.days:
