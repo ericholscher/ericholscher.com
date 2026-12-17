@@ -141,7 +141,7 @@
       {
         "night": 7,
         "date": "2016-08-06",
-        "mile": 87
+        "off": true
       },
       {
         "night": 8,
