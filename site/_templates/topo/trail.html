@@ -10,7 +10,7 @@
   <p class="topo-tl-meta"><a class="topo-kind topo-kind-{{ h.kind }}" href="{{ pathto('adventures') }}#{{ h.kind }}">{{ h.kind|replace("-", " ") }}</a>{{ h.when }}{% if h.where %} &middot; {{ h.where }}{% endif %}</p>
   {%- if h.note %}<p class="topo-trail-note">{{ h.note }}</p>{% endif %}
   {%- endif %}
-  <p class="topo-trail-facts">{{ trail.miles|round|int }} miles from {{ trail.start.name }} to {{ trail.end.name }} on the mapped trail{% if trail.high %}, over {{ trail.passes|length }} named passes. The highest is {{ trail.high.name }}, {{ feet(trail.high.feet) }} feet{% endif %}.
+  <p class="topo-trail-facts">{{ trail.miles|round|int }} miles from {{ trail.start.name }} to {{ trail.end.name }} on the mapped trail{% if trail.passes|length > 1 %}, over {{ trail.passes|length }} named passes. The highest is {{ trail.high.name }}, {{ feet(trail.high.feet) }} feet{% elif trail.high %}, over {{ trail.high.name }}, {{ feet(trail.high.feet) }} feet{% endif %}.
     {%- if trail.map.spurs %} Side trips to {% for s in trail.map.spurs %}{{ s.name }}{% if loop.revindex == 2 %}{{ ',' if loop.length > 2 }} and {% elif not loop.last %}, {% endif %}{% endfor %}.{% endif %}</p>
 
   {#- The relief, route, and marks below are the map without JavaScript. With it, trail-map.js swaps in
@@ -73,7 +73,7 @@
       </ul>
       <ul class="topo-trail-marks" aria-hidden="true">
         {%- for p in trail.passes %}
-        <li class="topo-trail-pass is-row{{ p.row }}" style="left: {{ p.pct }}%; top: {{ 100 * (1 - (p.feet - pr.floor) / (pr.top - pr.floor)) }}%" title="{{ p.name }}, {{ feet(p.feet) }} feet"><span class="topo-trail-pass-name">{{ p.name|replace(" Pass", "") }}</span></li>
+        <li class="topo-trail-pass is-row{{ p.row }}" style="left: {{ p.pct }}%; top: {{ 100 * (1 - (p.feet - pr.floor) / (pr.top - pr.floor)) }}%" title="{{ p.name }}, {{ feet(p.feet) }} feet">{% if p.short %}<span class="topo-trail-pass-name">{{ p.short }}</span>{% endif %}</li>
         {%- endfor %}
         {%- for n in trail.nights if n.pct is defined %}
         <li class="topo-trail-night" style="left: {{ n.pct }}%" title="Night {{ n.night }}{% if n.day %}, {{ n.day }}{% endif %}, mile {{ n.mile }}"></li>

@@ -198,7 +198,9 @@
       { id: 'ends', type: 'circle', source: 'ends',
         paint: { 'circle-radius': 6, 'circle-color': C.forest, 'circle-stroke-color': C.paper, 'circle-stroke-width': 2 } },
       { id: 'end-names', type: 'symbol', source: 'ends',
-        layout: { 'text-field': ['get', 'name'], 'text-font': FONT, 'text-size': 13, 'text-anchor': 'left', 'text-offset': [0.9, 0] },
+        layout: { 'text-field': ['get', 'name'], 'text-font': FONT, 'text-size': 13,
+                  // Whichever side has room, so a name at the map's edge isn't cut off.
+                  'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': 0.9 },
         paint: Object.assign({ 'text-color': C.ink }, halo) }
     ]
   };

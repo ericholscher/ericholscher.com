@@ -230,5 +230,42 @@
         "mile": 214
       }
     ]
+  },
+  {
+    "slug": "carnic-alps-high-route",
+    "entry": "Carnic Alps High Route",
+    "year": "2025",
+    "relations": [
+      1163255
+    ],
+    "start": {
+      "name": "Sexten",
+      "lat": 46.7163,
+      "lon": 12.3618
+    },
+    "end": {
+      "name": "Wolayersee",
+      "lat": 46.6115,
+      "lon": 12.872
+    }
+  },
+  {
+    "slug": "camino-del-norte",
+    "entry": "Camino del Norte",
+    "year": "2026",
+    "relations": [
+      1116809,
+      360167
+    ],
+    "start": {
+      "name": "Irún",
+      "lat": 43.339,
+      "lon": -1.789
+    },
+    "end": {
+      "name": "Santander",
+      "lat": 43.4623,
+      "lon": -3.81
+    }
   }
 ]

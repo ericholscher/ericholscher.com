@@ -15,7 +15,7 @@ USGS 3DEP data, as in skyline.py. The named passes on the route come from the sa
 data, with their tagged elevations. OpenStreetMap data is © OpenStreetMap contributors, under the
 ODbL; the trail page credits it. Downloads are cached in .trail-cache/.
 
-    uv run --group photos python scripts/trail_routes.py
+    uv run --group photos python scripts/trail_routes.py [trail ...]
 
 Writes site/_data/trail_routes.json: for each trail, a point every quarter mile (mile, latitude,
 longitude, feet), the spurs, and the passes. The trail page is drawn from it at build time (see
@@ -52,6 +52,7 @@ SUN = (315, 40)  # azimuth and altitude, in degrees: light from the northwest, a
 PAPER, SHADOW, SUNLIT = (0xF2, 0xEB, 0xDC), (0xA8, 0x98, 0x76), (0xFB, 0xF7, 0xEE)
 STEP = 0.25  # miles between points on the route
 SNAP_KM = 0.5  # a start, end, or spur must be this close to the trail
+JOIN_M = 20  # way ends this close are joined, for small gaps in the mapping
 PASS_KM = 0.15  # a named pass within this of the route is on it
 METERS_PER_MILE = 1609.344
 EARTH = 6_371_000
@@ -76,9 +77,17 @@ def meters(a, b):
 
 def load_graph(relations):
     """Every node on the relations' ways, and which nodes each one connects to, with distances."""
-    nodes, edges, tags = {}, {}, {}
-    for rel in relations:
+    nodes, edges, tags, ends = {}, {}, {}, set()
+    relations, seen = list(relations), set()
+    while relations:
+        rel = relations.pop(0)
+        if rel in seen:
+            continue
+        seen.add(rel)
         data = json.loads(fetch(OSM.format(rel), CACHE / f"relation-{rel}.json").read_text())["elements"]
+        # A superroute, like the Camino del Norte in Cantabria, lists its stages as relations.
+        relations += [m["ref"] for e in data if e["type"] == "relation" and e["id"] == rel
+                      for m in e["members"] if m["type"] == "relation"]
         for e in data:
             if e["type"] == "node":
                 nodes[e["id"]] = (e["lat"], e["lon"])
@@ -90,6 +99,18 @@ def load_graph(relations):
                     d = meters(nodes[a], nodes[b])
                     edges.setdefault(a, {})[b] = d
                     edges.setdefault(b, {})[a] = d
+                ends.update((e["nodes"][0], e["nodes"][-1]))
+    # Mappers sometimes end a way a few metres from the next instead of on a shared node, as on
+    # the Carnic Alps route near Wolayersee; join a way's end to any node that close.
+    cells = {}
+    for n in edges:
+        cells.setdefault((round(nodes[n][0] * 1000), round(nodes[n][1] * 1000)), []).append(n)
+    for n in ends:
+        cy, cx = round(nodes[n][0] * 1000), round(nodes[n][1] * 1000)
+        for m in (m for dy in (-1, 0, 1) for dx in (-1, 0, 1) for m in cells.get((cy + dy, cx + dx), [])):
+            d = meters(nodes[n], nodes[m])
+            if m != n and m not in edges[n] and d <= JOIN_M:
+                edges[n][m] = edges[m][n] = d
     return nodes, edges, tags
 
 
@@ -239,10 +260,15 @@ def trace(trail):
 
 
 def main():
+    # Name trails to trace only those, keeping the others' routes as they were.
+    only = set(sys.argv[1:])
     trails = json.loads(TRAILS.read_text())
-    routes = {t["slug"]: trace(t) for t in trails}
-    for slug, route in routes.items():
-        relief(route["track"], RELIEF / f"{slug}-relief.webp")
+    routes = json.loads(OUTPUT.read_text()) if only and OUTPUT.exists() else {}
+    routes = {t["slug"]: routes[t["slug"]] for t in trails if t["slug"] in routes}
+    for t in trails:
+        if not only or t["slug"] in only:
+            routes[t["slug"]] = trace(t)
+            relief(routes[t["slug"]]["track"], RELIEF / f"{t['slug']}-relief.webp")
     OUTPUT.write_text(json.dumps(routes, separators=(",", ":")) + "\n")
     print(f"{OUTPUT.relative_to(ROOT)}: {OUTPUT.stat().st_size // 1024} KB")
 

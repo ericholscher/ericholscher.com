@@ -17,6 +17,8 @@ MAP_ASPECT = 1.15  # the map is at least this much wider than tall
 MAP_PAD = 0.12  # of the route's size, around it
 SCALE = 100  # map units per degree of latitude
 PROFILE_W, PROFILE_H = 1000, 200
+LABEL_PLOT_PX = 600  # the profile's width at its narrowest with labels shown
+LABEL_CHAR_PX = 6.5  # px a letter of a 12px label takes, roughly
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 
@@ -85,6 +87,27 @@ def itinerary(trail, miles, passes, nights, photos, spurs, stops=()):
     return days
 
 
+def label_passes(passes, floor, top):
+    """Name passes on the profile in two rows, highest first, skipping any whose name would overlap.
+
+    A name is its first part, so "Filmoorsattel / Forcella del Cavallino" reads "Filmoorsattel"; the
+    full names are in the table. A name sits 14px (row 0) or 30px (row 1) above its pass, as in
+    topo.css; widths are guessed from the letters, on a profile LABEL_PLOT_PX wide and 200px tall.
+    """
+    boxes = []
+    for p in sorted(passes, key=lambda p: -p["feet"]):
+        short = p["name"].replace(" Pass", "").split(" / ")[0].split(" - ")[0]
+        x, half = p["pct"] / 100 * LABEL_PLOT_PX, len(short) * LABEL_CHAR_PX / 2 + 4
+        y = 200 * (1 - (p["feet"] - floor) / (top - floor)) - 9
+        p.update(short="", row=0)
+        for row, lift in ((0, 14), (1, 30)):
+            box = (x - half, x + half, y - lift - 14, y - lift)
+            if all(box[1] < b[0] or box[0] > b[1] or box[3] < b[2] or box[2] > b[3] for b in boxes):
+                boxes.append(box)
+                p.update(short=short, row=row)
+                break
+
+
 def view(trail, route, hike):
     track = route["track"]
     lat0, box = map_box(track)
@@ -105,23 +128,27 @@ def view(trail, route, hike):
         return {**on_map(p[2], p[1]), "feet": p[3], "pct": round(100 * mile / miles, 2), "lon": p[2], "lat": p[1]}
 
     # The profile: feet over miles, between round thousands.
-    feet = [p[3] for p in track]
-    floor, top = math.floor(min(feet) / 1000) * 1000, math.ceil(max(feet) / 1000) * 1000
+    # Round to thousands, or to finer steps for a low walk like the Camino del Norte along the coast.
+    feet = [max(p[3], 0) for p in track]
+    unit = next(u for u in (1000, 500, 250) if max(feet) - min(feet) >= 3 * u or u == 250)
+    floor, top = math.floor(min(feet) / unit) * unit, math.ceil(max(feet) / unit) * unit
 
     def py(ft):
         return PROFILE_H * (1 - (ft - floor) / (top - floor))
 
-    pts = [(PROFILE_W * p[0] / miles, py(p[3])) for p in track]
+    pts = [(PROFILE_W * p[0] / miles, py(max(p[3], 0))) for p in track]
     profile = path(pts) + f" L{PROFILE_W} {PROFILE_H} L0 {PROFILE_H}Z"
-    step = 2000 if top - floor > 6000 else 1000
+    step = 2000 if top - floor > 6000 else 1000 if top - floor > 2000 else unit
     grid = [{"feet": f, "top": round(100 * py(f) / PROFILE_H, 2)} for f in range(floor + step, top, step)]
-    ticks = [{"mile": m, "pct": round(100 * m / miles, 2)} for m in range(0, int(miles), 50)]
+    tick = next(t for t in (50, 25, 10, 5) if miles / t >= 4 or t == 5)
+    ticks = [{"mile": m, "pct": round(100 * m / miles, 2)} for m in range(0, int(miles), tick)]
 
     passes = []
-    for i, p in enumerate(route["passes"]):
+    for p in route["passes"]:
         here = at_mile(p["mile"])
-        passes.append({**p, **here, "feet": p["feet"] or here["feet"], "row": i % 2})
+        passes.append({**p, **here, "feet": p["feet"] or here["feet"]})
     high = max(passes, key=lambda p: p["feet"], default=None)
+    label_passes(passes, floor, top)
 
     nights = []
     for n in trail.get("nights", []):
