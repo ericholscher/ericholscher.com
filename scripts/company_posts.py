@@ -22,6 +22,7 @@ it, so add a post's URL to SKIP below to drop it for good.
 import re
 import subprocess
 import sys
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 
@@ -107,6 +108,17 @@ def pelican_posts(repo, folder, blog, url, slug_from_file=False):
         yield day, title, blog, url.format(date=day, slug=slug)
 
 
+def current_url(url):
+    """Where a post lives now: the old Read the Docs blog forwards some posts to the new one, so link
+    straight there and save readers (and the archive's live previews) the redirect."""
+    if not url.startswith("https://blog.readthedocs.com/"):
+        return url
+    # The blogs sit behind Cloudflare, which turns away Python's default User-Agent.
+    request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "ericholscher.com company_posts.py"})
+    with urllib.request.urlopen(request) as response:
+        return response.url
+
+
 def main():
     rtd_old, rtd, wtd, ea = (fetch(r) for r in REPOS)
     found = [
@@ -121,10 +133,10 @@ def main():
         if key in seen or ROUTINE.search(title) or url in SKIP:
             continue
         seen.add(key)
-        posts.append((day, title, blog, url))
+        posts.append((day, title, blog, current_url(url)))
 
     lines = [
-        "# Posts Eric wrote on company blogs. The archive links out to them; they aren't copied here.",
+        "# Posts Eric wrote on company blogs. The archive links out to them, with a live preview on hover; they aren't copied here.",
         "# Written by scripts/company_posts.py, which replaces this file: drop a post for good with SKIP there.",
     ]
     for day, title, blog, url in reversed(posts):

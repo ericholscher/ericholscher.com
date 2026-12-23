@@ -8,7 +8,7 @@
 {{ topics(pagename, 4) }}
 {%- elif catalog.docname == ablog.archive.docname %}
 <h1>Archive</h1>
-<p class="topo-landing-intro">Every post, by year. The <a href="{{ pathto('blog/index') }}">blog</a> has the same posts with excerpts. Posts on the Read the Docs, Write the Docs, and EthicalAds blogs are listed too, marked with the blog's name, and link there.</p>
+<p class="topo-landing-intro">Every post, by year. The <a href="{{ pathto('blog/index') }}">blog</a> has the same posts with excerpts. Posts on the Read the Docs, Write the Docs, and EthicalAds blogs are listed too, marked with the blog’s name, and link there. Hover one to preview it.</p>
 {{ year_sparkline() }}
 {%- for year, collection, rows in catalog|topo_with_elsewhere(topo_elsewhere) %}
 <section class="topo-archive-year" id="y{{ year }}">

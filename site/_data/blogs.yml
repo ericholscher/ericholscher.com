@@ -1,0 +1,7 @@
+# The company blogs in elsewhere.yml, by host: the CSS selector for a post's body on each.
+# Hovering one of these posts in the archive fetches the post's page live from its blog and
+# shows this part of it in a preview card (see _themes/topo/static/topo-previews.js).
+about.readthedocs.com: div.ui.basic.padded.segment
+blog.readthedocs.com: .content > section
+www.writethedocs.org: "[role=main] > section"
+www.ethicalads.io: main .col-xl-8 > div:not([class])
