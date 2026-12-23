@@ -32,9 +32,10 @@ CACHE = ROOT / ".trip-maps-cache"
 SOURCE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_{}_land.geojson"
 DETAILED_UNDER = 25  # degrees of latitude: a map shorter than this uses 1:10m land
 
-# Matches .topo-land in topo.css; the map is an <img>, so it can't use the stylesheet.
+# Matches .topo-land in topo.css, light and dark; the map is an <img>, so it can't use the stylesheet.
 SVG = (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}" preserveAspectRatio="xMidYMid slice">'
+    '<style>@media (prefers-color-scheme: dark) {{ path {{ fill: #3A3227; stroke: #5A4E3C; }} }}</style>'
     '<path d="{d}" fill="#DCD2BA" fill-rule="evenodd" stroke="#C9BD9F" stroke-width=".6" '
     'vector-effect="non-scaling-stroke"/></svg>\n'
 )
