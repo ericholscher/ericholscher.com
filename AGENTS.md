@@ -89,7 +89,7 @@ Keep that identity. Work within the existing tokens in `topo.css` rather than ad
   - Interactive parts (year filter, hover labels, zoom, expand) are progressive enhancement. The page must still make sense without JavaScript.
   - The exception is the trail pages and the trip maps, where Eric asked for a real map (October 2026). The trip maps are images rendered with MapLibre; opening a trip on the Adventures page swaps in the live map (`trip-map.js`).
   - On the trail pages, `trail-map.js` swaps the static relief for MapLibre (vendored in `site/_static/vendor/`), with OpenFreeMap tiles and USGS terrain, only once its tiles have drawn. If they fail, the static map stays, so it never shows a blank box.
-- **Mobile masthead:** the wordmark sits over a single nav row: Blog, Adventures, Speaking, Projects, About, and a search icon. It fits one row down to 375px; a 6th item would need tighter spacing or a shorter label.
+- **Mobile masthead:** the wordmark sits over a single nav row: Blog, Projects, Speaking, Adventures, About, and a search icon. It fits one row down to 375px; a 6th item would need tighter spacing or a shorter label.
 
 ## Voice and content
 
