@@ -145,6 +145,27 @@ def topo_photo_rows(app, doctree, docname):
             fig["width"] = f"calc((100% - {gaps}px) * {r / sum(ratios):.4f})"
 
 
+# Dark-mode code colors. Sphinx's own pygments_dark_style links its sheet for any dark device, print
+# included, which turned printed code pale; this one is screen only, on the same terms as topo.css.
+PYGMENTS_DARK = "zenburn"
+DARK = "@media screen and (prefers-color-scheme: dark) {{ @supports (color: color-mix(in srgb, red, blue)) {{\n{}\n}} }}\n"
+
+
+def topo_pygments_dark(app):
+    if app.builder.format != "html":
+        return
+    from pygments.formatters import HtmlFormatter
+
+    # Token colors only; the background and line spacing stay topo.css's.
+    rules = HtmlFormatter(style=PYGMENTS_DARK).get_token_style_defs(".highlight")
+    # zenburn's bold red for lexer errors shouts on old posts whose snippets don't parse.
+    rules.append(".highlight .err { color: inherit; font-weight: inherit; }")
+    # Written before the pages, so Sphinx can version its link for cache busting.
+    static = Path(app.outdir, "_static")
+    static.mkdir(parents=True, exist_ok=True)
+    (static / "pygments-dark.css").write_text(DARK.format("\n".join(rules)))
+
+
 def setup(app):
     # Each file in site/_data is exposed to templates as topo_<name>. YAML is a superset of JSON.
     app.topo_data = {f"topo_{f.stem}": yaml.safe_load(f.read_text()) for f in Path(app.srcdir, "_data").iterdir()}
@@ -155,4 +176,6 @@ def setup(app):
     app.connect("builder-inited", topo_template_filters)
     app.connect("builder-inited", topo_trip_log)
     app.connect("env-check-consistency", topo_check_press)
+    app.add_css_file("pygments-dark.css")
+    app.connect("builder-inited", topo_pygments_dark)
     return {"parallel_read_safe": True, "parallel_write_safe": True}

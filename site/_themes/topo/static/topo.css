@@ -51,9 +51,12 @@
 
 /* Dark mode follows the system setting: the same trail at night. Paper goes to a dark umber, ink to linen,
    and links and accents lighten so they keep their contrast. The signs (masthead, plaques, buttons, footer)
-   stay the same painted wood and forest green. */
-:root { color-scheme: light dark; }
-@media (prefers-color-scheme: dark) {
+   stay the same painted wood and forest green. Screen only: printing from a dark-mode device gets the
+   light colors, since paper is white whatever the screen is set to. Browsers without color-mix() (before
+   2023) stay light: the dark values lean on it for every see-through tint. */
+:root { color-scheme: light; }
+@supports (color: color-mix(in srgb, red, blue)) { :root { color-scheme: light dark; } }
+@media screen and (prefers-color-scheme: dark) { @supports (color: color-mix(in srgb, red, blue)) {
   :root {
     --paper: #1D1913;
     --paper-2: #2A241B;
@@ -80,7 +83,7 @@
     --forest-ink: #82C29C;
     --shadow: #000000;
   }
-}
+} }
 
 html { background: var(--paper); -webkit-text-size-adjust: 100%; }
 body {
@@ -94,7 +97,8 @@ body {
   display: flex;
   flex-direction: column;
 }
-a { color: var(--link); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--link) 40%, transparent); }
+/* Each color-mix() that matters for reading has an rgba() line before it for browsers older than 2023. */
+a { color: var(--link); text-decoration: none; border-bottom: 1px solid rgba(46, 107, 74, .4); border-bottom: 1px solid color-mix(in srgb, var(--link) 40%, transparent); }
 a:hover { color: var(--link-hover); border-bottom-color: var(--link-hover); }
 img { max-width: 100%; height: auto; }
 /* Skip link: hidden until a keyboard user tabs to it, then a sign at the top left. */
@@ -165,6 +169,7 @@ img { max-width: 100%; height: auto; }
 }
 .topo-hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, var(--hero) 0%, rgba(235,226,205,.82) 38%, rgba(235,226,205,.25) 72%, rgba(235,226,205,0) 100%);
   background: linear-gradient(90deg, var(--hero) 0%, color-mix(in srgb, var(--hero) 82%, transparent) 38%, color-mix(in srgb, var(--hero) 25%, transparent) 72%, color-mix(in srgb, var(--hero) 0%, transparent) 100%);
 }
 .topo-hero-copy { max-width: 620px; }
@@ -179,7 +184,7 @@ img { max-width: 100%; height: auto; }
 @media (max-width: 760px) {
   .topo-hero { padding-top: 28px; padding-bottom: 36px; }
   .topo-hero::before { opacity: .34; background-position: 55% 50%; }
-  .topo-hero::after { background: linear-gradient(180deg, color-mix(in srgb, var(--hero) 55%, transparent) 0%, color-mix(in srgb, var(--hero) 55%, transparent) 100%); }
+  .topo-hero::after { background: rgba(235,226,205,.55); background: color-mix(in srgb, var(--hero) 55%, transparent); }
   .topo-hero-copy h1 { font-size: 32px; }
   .topo-hero-copy p { font-size: 17px; }
   .topo-map-credit { position: static; display: block; margin-top: 14px; }
@@ -767,7 +772,7 @@ body .doc-diff-chunk-selected { background-color: color-mix(in srgb, var(--sign-
 a:focus-visible, input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 /* Dark mode, past the colors: the parts a palette swap can't reach. Last in the file so they win. */
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) { @supports (color: color-mix(in srgb, red, blue)) {
   /* The USGS map is dark lines on light paper: turned negative, its lines glow faintly instead. */
   .topo-hero::before { filter: invert(1) grayscale(1) contrast(1.6) sepia(.5); mix-blend-mode: screen; opacity: .22; }
   @media (max-width: 760px) { .topo-hero::before { opacity: .18; } }
@@ -775,7 +780,5 @@ a:focus-visible, input:focus-visible { outline: 2px solid var(--link); outline-o
   .body img.topo-project-logo { background: var(--sign-text); border-color: var(--rule-strong); }
   /* Photos dim a touch so they don't glare off the dark page. */
   .body img:not(.plain), .topo-photos img { filter: brightness(.92); }
-  /* Code colors come from Pygments' zenburn (theme.toml). Its bold red for lexer errors shouts on old
-     posts whose snippets don't parse, so those take the plain code color. */
-  body .highlight .err { color: inherit; font-weight: inherit; }
-}
+  /* Code colors are in pygments-dark.css, written by topo_site.py. */
+} }
