@@ -1,0 +1,946 @@
+[
+  {
+    "slug": "wind-river-range",
+    "entry": "Wind River Range",
+    "year": "2016",
+    "line": "scripts/routes/wind-river-range.json",
+    "source": "approximate",
+    "bbox": [
+      42.6,
+      -109.95,
+      43.35,
+      -109.0
+    ],
+    "sections": [
+      [
+        {
+          "name": "Green River Lakes",
+          "lat": 43.3121,
+          "lon": -109.8622
+        },
+        {
+          "name": "Clark Lake",
+          "lat": 43.179,
+          "lon": -109.7664
+        },
+        {
+          "name": "Knapsack Col",
+          "lat": 43.1543,
+          "lon": -109.6616
+        },
+        {
+          "name": "Tommy Lake",
+          "lat": 43.0438,
+          "lon": -109.6206
+        },
+        {
+          "name": "Pipestone Lakes",
+          "lat": 42.9189,
+          "lon": -109.4707
+        },
+        {
+          "name": "Skull Lake",
+          "lat": 42.8138,
+          "lon": -109.293
+        },
+        {
+          "name": "North Lake",
+          "lat": 42.7557,
+          "lon": -109.2064
+        },
+        {
+          "name": "Big Sandy Trailhead",
+          "lat": 42.6884,
+          "lon": -109.2708
+        }
+      ],
+      [
+        {
+          "name": "Big Sandy Trailhead",
+          "lat": 42.6884,
+          "lon": -109.2708
+        },
+        {
+          "name": "Clear Lake",
+          "lat": 42.7356,
+          "lon": -109.1841
+        },
+        {
+          "name": "Tayo Lake",
+          "lat": 42.6835,
+          "lon": -109.119
+        },
+        {
+          "name": "Basco Lake",
+          "lat": 42.6763,
+          "lon": -109.0477
+        },
+        {
+          "name": "Shelf Lake",
+          "lat": 42.7829,
+          "lon": -109.1145
+        },
+        {
+          "name": "Valentine Lake",
+          "lat": 42.8342,
+          "lon": -109.2033
+        },
+        {
+          "name": "Mirror Lake",
+          "lat": 42.7473,
+          "lon": -109.2832
+        },
+        {
+          "name": "Big Sandy Trailhead",
+          "lat": 42.6884,
+          "lon": -109.2708
+        }
+      ]
+    ],
+    "start": {
+      "name": "Green River Lakes",
+      "lat": 43.3121,
+      "lon": -109.8622
+    },
+    "end": {
+      "name": "Big Sandy Trailhead",
+      "lat": 42.6884,
+      "lon": -109.2708
+    },
+    "nights": [
+      {
+        "night": 1,
+        "date": "2016-07-31",
+        "mile": 13
+      },
+      {
+        "night": 2,
+        "date": "2016-08-01",
+        "mile": 25
+      },
+      {
+        "night": 3,
+        "date": "2016-08-02",
+        "mile": 34
+      },
+      {
+        "night": 4,
+        "date": "2016-08-03",
+        "mile": 49
+      },
+      {
+        "night": 5,
+        "date": "2016-08-04",
+        "mile": 64
+      },
+      {
+        "night": 6,
+        "date": "2016-08-05",
+        "mile": 74
+      },
+      {
+        "night": 7,
+        "date": "2016-08-06",
+        "off": true
+      },
+      {
+        "night": 8,
+        "date": "2016-08-07",
+        "mile": 87
+      },
+      {
+        "night": 9,
+        "date": "2016-08-08",
+        "mile": 103
+      },
+      {
+        "night": 10,
+        "date": "2016-08-09",
+        "mile": 108
+      },
+      {
+        "night": 11,
+        "date": "2016-08-10",
+        "mile": 127
+      },
+      {
+        "night": 12,
+        "date": "2016-08-11",
+        "mile": 137
+      },
+      {
+        "night": 13,
+        "date": "2016-08-12",
+        "mile": 148
+      }
+    ],
+    "photos": [
+      {
+        "file": "wind-river-range-01.jpg",
+        "date": "2016-08-04",
+        "mile": 64
+      }
+    ]
+  },
+  {
+    "slug": "john-muir-trail",
+    "entry": "John Muir Trail",
+    "year": "2026",
+    "relations": [
+      1243679,
+      1244828
+    ],
+    "start": {
+      "name": "Cottonwood Pass",
+      "lat": 36.4538,
+      "lon": -118.2153,
+      "label": "below"
+    },
+    "end": {
+      "name": "Yosemite",
+      "lat": 37.7328,
+      "lon": -119.5578,
+      "label": "left"
+    },
+    "spurs": [
+      {
+        "name": "Mount Whitney",
+        "lat": 36.5786,
+        "lon": -118.2921,
+        "label": "above",
+        "date": "2026-07-07"
+      },
+      {
+        "name": "Clouds Rest",
+        "lat": 37.7671,
+        "lon": -119.4895,
+        "label": "right",
+        "relations": [
+          16759394
+        ]
+      },
+      {
+        "name": "Half Dome",
+        "lat": 37.7459,
+        "lon": -119.5332,
+        "label": "right",
+        "relations": [
+          16315186
+        ]
+      }
+    ],
+    "stops": [
+      {
+        "name": "Bishop",
+        "lat": 37.3635,
+        "lon": -118.3951,
+        "date": "2026-07-10",
+        "note": "Resupply, overnight at the hostel"
+      },
+      {
+        "name": "Muir Trail Ranch",
+        "lat": 37.2295,
+        "lon": -118.9097,
+        "date": "2026-07-16",
+        "note": "Food scavenging",
+        "label": "left"
+      },
+      {
+        "name": "Vermilion Valley Resort",
+        "short": "VVR",
+        "lat": 37.3735,
+        "lon": -119.007,
+        "date": "2026-07-18",
+        "note": "Resupply, overnight",
+        "label": "left"
+      }
+    ],
+    "nights": [
+      {
+        "night": 1,
+        "date": "2026-07-05",
+        "mile": 9
+      },
+      {
+        "night": 2,
+        "date": "2026-07-06",
+        "mile": 16
+      },
+      {
+        "night": 3,
+        "date": "2026-07-07",
+        "mile": 16
+      },
+      {
+        "night": 4,
+        "date": "2026-07-08",
+        "mile": 24
+      },
+      {
+        "night": 5,
+        "date": "2026-07-09",
+        "mile": 31
+      },
+      {
+        "night": 6,
+        "date": "2026-07-10",
+        "town": "Bishop"
+      },
+      {
+        "night": 7,
+        "date": "2026-07-11",
+        "mile": 36
+      },
+      {
+        "night": 8,
+        "date": "2026-07-12",
+        "mile": 51
+      },
+      {
+        "night": 9,
+        "date": "2026-07-13",
+        "mile": 65
+      },
+      {
+        "night": 10,
+        "date": "2026-07-14",
+        "mile": 80
+      },
+      {
+        "night": 11,
+        "date": "2026-07-15",
+        "mile": 96
+      },
+      {
+        "night": 12,
+        "date": "2026-07-16",
+        "mile": 110
+      },
+      {
+        "night": 13,
+        "date": "2026-07-17",
+        "mile": 118
+      },
+      {
+        "night": 14,
+        "date": "2026-07-18",
+        "mile": 128,
+        "stop": "Vermilion Valley Resort"
+      },
+      {
+        "night": 15,
+        "date": "2026-07-19",
+        "mile": 130
+      },
+      {
+        "night": 16,
+        "date": "2026-07-20",
+        "mile": 146
+      },
+      {
+        "night": 17,
+        "date": "2026-07-21",
+        "mile": 160
+      },
+      {
+        "night": 18,
+        "date": "2026-07-22",
+        "mile": 175
+      },
+      {
+        "night": 19,
+        "date": "2026-07-23",
+        "mile": 188
+      },
+      {
+        "night": 20,
+        "date": "2026-07-24",
+        "mile": 202
+      },
+      {
+        "night": 21,
+        "date": "2026-07-25",
+        "mile": 210
+      }
+    ],
+    "photos": [
+      {
+        "file": "john-muir-trail-01.jpg",
+        "date": "2026-07-06"
+      },
+      {
+        "file": "john-muir-trail-02.jpg",
+        "date": "2026-07-09",
+        "mile": 30
+      },
+      {
+        "file": "john-muir-trail-03.jpg",
+        "date": "2026-07-10"
+      },
+      {
+        "file": "john-muir-trail-04.jpg",
+        "date": "2026-07-12",
+        "mile": 46
+      },
+      {
+        "file": "john-muir-trail-05.jpg",
+        "date": "2026-07-14",
+        "mile": 66
+      },
+      {
+        "file": "john-muir-trail-06.jpg",
+        "date": "2026-07-15",
+        "mile": 96
+      },
+      {
+        "file": "john-muir-trail-07.jpg",
+        "date": "2026-07-17",
+        "mile": 117
+      },
+      {
+        "file": "john-muir-trail-08.jpg",
+        "date": "2026-07-23",
+        "mile": 175
+      },
+      {
+        "file": "john-muir-trail-09.jpg",
+        "date": "2026-07-25",
+        "mile": 208
+      },
+      {
+        "file": "john-muir-trail-10.jpg",
+        "date": "2026-07-26",
+        "mile": 214
+      }
+    ]
+  },
+  {
+    "slug": "tahoe-rim-trail",
+    "entry": "Tahoe Rim Trail",
+    "year": "2024",
+    "relations": [
+      3094865
+    ],
+    "join_m": 40,
+    "start": {
+      "name": "Spooner Summit",
+      "lat": 39.1045,
+      "lon": -119.8969
+    },
+    "via": [
+      {
+        "name": "Echo Summit",
+        "lat": 38.812,
+        "lon": -120.034
+      },
+      {
+        "name": "Tahoe City",
+        "lat": 39.168,
+        "lon": -120.145
+      }
+    ],
+    "end": {
+      "name": "Spooner Summit",
+      "lat": 39.1045,
+      "lon": -119.8969
+    },
+    "nights": [
+      {
+        "night": 1,
+        "date": "2024-08-17",
+        "mile": 12
+      },
+      {
+        "night": 2,
+        "date": "2024-08-18",
+        "mile": 26
+      },
+      {
+        "night": 3,
+        "date": "2024-08-19",
+        "mile": 38
+      },
+      {
+        "night": 4,
+        "date": "2024-08-20",
+        "mile": 53
+      },
+      {
+        "night": 5,
+        "date": "2024-08-21",
+        "off": true
+      },
+      {
+        "night": 6,
+        "date": "2024-08-22",
+        "off": true
+      },
+      {
+        "night": 7,
+        "date": "2024-08-23",
+        "off": true
+      },
+      {
+        "night": 8,
+        "date": "2024-08-24",
+        "off": true
+      },
+      {
+        "night": 9,
+        "date": "2024-08-25",
+        "mile": 68
+      },
+      {
+        "night": 10,
+        "date": "2024-08-26",
+        "mile": 78
+      },
+      {
+        "night": 11,
+        "date": "2024-08-27",
+        "mile": 91
+      },
+      {
+        "night": 12,
+        "date": "2024-08-28",
+        "mile": 104
+      },
+      {
+        "night": 13,
+        "date": "2024-08-29",
+        "mile": 130
+      },
+      {
+        "night": 14,
+        "date": "2024-08-30",
+        "mile": 145
+      },
+      {
+        "night": 15,
+        "date": "2024-08-31",
+        "mile": 159
+      }
+    ],
+    "photos": [
+      {
+        "file": "tahoe-rim-trail-01.jpg",
+        "date": "2024-08-17",
+        "mile": 12
+      },
+      {
+        "file": "tahoe-rim-trail-02.jpg",
+        "date": "2024-08-17",
+        "mile": 12
+      },
+      {
+        "file": "tahoe-rim-trail-03.jpg",
+        "date": "2024-08-18",
+        "mile": 26
+      },
+      {
+        "file": "tahoe-rim-trail-04.jpg",
+        "date": "2024-08-18",
+        "mile": 26
+      },
+      {
+        "file": "tahoe-rim-trail-05.jpg",
+        "date": "2024-08-20",
+        "mile": 53
+      },
+      {
+        "file": "tahoe-rim-trail-06.jpg",
+        "date": "2024-08-20",
+        "mile": 53
+      },
+      {
+        "file": "tahoe-rim-trail-07.jpg",
+        "date": "2024-08-20",
+        "mile": 53
+      },
+      {
+        "file": "tahoe-rim-trail-08.jpg",
+        "date": "2024-08-20",
+        "mile": 53
+      },
+      {
+        "file": "tahoe-rim-trail-09.jpg",
+        "date": "2024-08-25",
+        "mile": 68
+      },
+      {
+        "file": "tahoe-rim-trail-10.jpg",
+        "date": "2024-08-26",
+        "mile": 78
+      }
+    ]
+  },
+  {
+    "slug": "carnic-alps-high-route",
+    "entry": "Carnic Alps High Route",
+    "year": "2025",
+    "relations": [
+      1163255
+    ],
+    "start": {
+      "name": "Sexten",
+      "lat": 46.7163,
+      "lon": 12.3618
+    },
+    "end": {
+      "name": "Wolayersee",
+      "lat": 46.6115,
+      "lon": 12.872
+    },
+    "nights": [
+      {
+        "night": 1,
+        "date": "2025-08-18",
+        "mile": 5
+      },
+      {
+        "night": 2,
+        "date": "2025-08-19",
+        "mile": 14
+      },
+      {
+        "night": 3,
+        "date": "2025-08-20",
+        "mile": 15
+      },
+      {
+        "night": 4,
+        "date": "2025-08-21",
+        "mile": 15
+      },
+      {
+        "night": 5,
+        "date": "2025-08-22",
+        "mile": 26
+      },
+      {
+        "night": 6,
+        "date": "2025-08-23",
+        "mile": 35
+      }
+    ],
+    "photos": [
+      {
+        "file": "carnic-alps-high-route-01.jpg",
+        "date": "2025-08-18",
+        "mile": 5
+      },
+      {
+        "file": "carnic-alps-high-route-02.jpg",
+        "date": "2025-08-19",
+        "mile": 14
+      },
+      {
+        "file": "carnic-alps-high-route-03.jpg",
+        "date": "2025-08-19",
+        "mile": 14
+      },
+      {
+        "file": "carnic-alps-high-route-04.jpg",
+        "date": "2025-08-22",
+        "mile": 26
+      },
+      {
+        "file": "carnic-alps-high-route-05.jpg",
+        "date": "2025-08-22",
+        "mile": 26
+      },
+      {
+        "file": "carnic-alps-high-route-06.jpg",
+        "date": "2025-08-22",
+        "mile": 26
+      },
+      {
+        "file": "carnic-alps-high-route-07.jpg",
+        "date": "2025-08-23",
+        "mile": 35
+      },
+      {
+        "file": "carnic-alps-high-route-08.jpg",
+        "date": "2025-08-23",
+        "mile": 35
+      },
+      {
+        "file": "carnic-alps-high-route-09.jpg",
+        "date": "2025-08-24",
+        "mile": 35
+      },
+      {
+        "file": "carnic-alps-high-route-10.jpg",
+        "date": "2025-08-24",
+        "mile": 35
+      }
+    ]
+  },
+  {
+    "slug": "camino-de-costa-rica",
+    "entry": "Camino de Costa Rica",
+    "year": "2025",
+    "line": "scripts/routes/camino-de-costa-rica.json",
+    "source": "caminodecostarica.org",
+    "start": {
+      "name": "Parismina",
+      "lat": 10.3054,
+      "lon": -83.3521
+    },
+    "end": {
+      "name": "Quepos",
+      "lat": 9.4319,
+      "lon": -84.1652
+    },
+    "post": "blog/2025/apr/29/camino-de-costa-rica-recap",
+    "nights": [
+      {
+        "night": 1,
+        "date": "2025-04-08",
+        "mile": 2
+      },
+      {
+        "night": 2,
+        "date": "2025-04-09",
+        "mile": 3
+      },
+      {
+        "night": 3,
+        "date": "2025-04-10",
+        "mile": 17
+      },
+      {
+        "night": 4,
+        "date": "2025-04-11",
+        "mile": 28
+      },
+      {
+        "night": 5,
+        "date": "2025-04-12",
+        "mile": 37
+      },
+      {
+        "night": 6,
+        "date": "2025-04-13",
+        "mile": 40
+      },
+      {
+        "night": 7,
+        "date": "2025-04-14",
+        "mile": 52
+      },
+      {
+        "night": 8,
+        "date": "2025-04-15",
+        "mile": 62
+      },
+      {
+        "night": 9,
+        "date": "2025-04-16",
+        "mile": 80
+      },
+      {
+        "night": 10,
+        "date": "2025-04-17",
+        "mile": 86
+      },
+      {
+        "night": 11,
+        "date": "2025-04-18",
+        "mile": 99
+      },
+      {
+        "night": 12,
+        "date": "2025-04-19",
+        "mile": 110
+      },
+      {
+        "night": 13,
+        "date": "2025-04-20",
+        "mile": 127
+      },
+      {
+        "night": 14,
+        "date": "2025-04-21",
+        "mile": 140
+      }
+    ],
+    "photos": [
+      {
+        "file": "camino-de-costa-rica-01.jpg",
+        "date": "2025-04-08",
+        "mile": 2
+      },
+      {
+        "file": "camino-de-costa-rica-02.jpg",
+        "date": "2025-04-10",
+        "mile": 17
+      },
+      {
+        "file": "camino-de-costa-rica-03.jpg",
+        "date": "2025-04-11",
+        "mile": 28
+      },
+      {
+        "file": "camino-de-costa-rica-04.jpg",
+        "date": "2025-04-12",
+        "mile": 37
+      },
+      {
+        "file": "camino-de-costa-rica-05.jpg",
+        "date": "2025-04-15",
+        "mile": 62
+      },
+      {
+        "file": "camino-de-costa-rica-06.jpg",
+        "date": "2025-04-17",
+        "mile": 86
+      },
+      {
+        "file": "camino-de-costa-rica-07.jpg",
+        "date": "2025-04-19",
+        "mile": 110
+      },
+      {
+        "file": "camino-de-costa-rica-08.jpg",
+        "date": "2025-04-20",
+        "mile": 127
+      },
+      {
+        "file": "camino-de-costa-rica-09.jpg",
+        "date": "2025-04-22"
+      },
+      {
+        "file": "camino-de-costa-rica-10.jpg",
+        "date": "2025-04-22"
+      }
+    ]
+  },
+  {
+    "slug": "camino-del-norte",
+    "entry": "Camino del Norte",
+    "year": "2026",
+    "relations": [
+      1116809,
+      360167
+    ],
+    "start": {
+      "name": "Irún",
+      "lat": 43.339,
+      "lon": -1.789
+    },
+    "end": {
+      "name": "Santander",
+      "lat": 43.4623,
+      "lon": -3.81
+    },
+    "nights": [
+      {
+        "night": 1,
+        "date": "2026-06-04",
+        "mile": 1
+      },
+      {
+        "night": 2,
+        "date": "2026-06-05",
+        "mile": 15
+      },
+      {
+        "night": 3,
+        "date": "2026-06-06",
+        "mile": 29
+      },
+      {
+        "night": 4,
+        "date": "2026-06-07",
+        "mile": 46
+      },
+      {
+        "night": 5,
+        "date": "2026-06-08",
+        "mile": 63
+      },
+      {
+        "night": 6,
+        "date": "2026-06-09",
+        "mile": 78
+      },
+      {
+        "night": 7,
+        "date": "2026-06-10",
+        "mile": 94
+      },
+      {
+        "night": 8,
+        "date": "2026-06-11",
+        "mile": 113
+      },
+      {
+        "night": 9,
+        "date": "2026-06-12",
+        "mile": 128
+      },
+      {
+        "night": 10,
+        "date": "2026-06-13",
+        "mile": 141
+      },
+      {
+        "night": 11,
+        "date": "2026-06-14",
+        "mile": 162
+      }
+    ],
+    "photos": [
+      {
+        "file": "camino-del-norte-01.jpg",
+        "date": "2026-06-05",
+        "mile": 15
+      },
+      {
+        "file": "camino-del-norte-02.jpg",
+        "date": "2026-06-05",
+        "mile": 15
+      },
+      {
+        "file": "camino-del-norte-03.jpg",
+        "date": "2026-06-06",
+        "mile": 29
+      },
+      {
+        "file": "camino-del-norte-04.jpg",
+        "date": "2026-06-07",
+        "mile": 46
+      },
+      {
+        "file": "camino-del-norte-05.jpg",
+        "date": "2026-06-07",
+        "mile": 46
+      },
+      {
+        "file": "camino-del-norte-06.jpg",
+        "date": "2026-06-09",
+        "mile": 78
+      },
+      {
+        "file": "camino-del-norte-07.jpg",
+        "date": "2026-06-12",
+        "mile": 128
+      },
+      {
+        "file": "camino-del-norte-08.jpg",
+        "date": "2026-06-13",
+        "mile": 141
+      },
+      {
+        "file": "camino-del-norte-09.jpg",
+        "date": "2026-06-14",
+        "mile": 162
+      },
+      {
+        "file": "camino-del-norte-10.jpg",
+        "date": "2026-06-15"
+      }
+    ]
+  }
+]
