@@ -1,15 +1,16 @@
 """Guards for dark mode, which follows the reader's system setting.
 
 These load the built site in Chromium with a dark color scheme and check what a
-reader would see: text that keeps its contrast, trip maps that darken with the
-page, and printouts that stay light. Build the site first (see test_masthead.py).
+reader would see: text that keeps its contrast, land maps that darken with the
+page, paper maps that stay light, and printouts that stay light. Build the site first (see test_masthead.py).
 """
 
-import io
 import re
+from pathlib import Path
 
 import pytest
 
+MAPS = Path(__file__).resolve().parent.parent / "site/_static/maps"
 PAGES = [
     "",
     "adventures/",
@@ -85,14 +86,28 @@ def test_dark_pages_fit_the_screen(browser, site_url, width):
         context.close()
 
 
-def test_trip_maps_darken_with_the_page(dark, site_url):
-    """The trip maps are <img> SVGs, so their dark colors live in each file, not in topo.css."""
-    Image = pytest.importorskip("PIL.Image")
-    dark.goto(site_url)
-    shot = dark.locator(".topo-recent-trip .topo-trip-map").first.screenshot()
-    gray = Image.open(io.BytesIO(shot)).convert("L")
-    brightest = max(v for v, n in enumerate(gray.histogram()) if n > gray.width * gray.height * 0.05)
-    assert brightest < 100, "a trip map's land stayed light on the dark page"
+def test_land_maps_carry_their_dark_colors():
+    """The land-only trip maps are <img> SVGs, so their dark colors live in each file, not in topo.css."""
+    maps = sorted(MAPS.glob("*.svg"))
+    assert maps, "no trip maps found"
+    missing = [m.name for m in maps if "prefers-color-scheme: dark" not in m.read_text()]
+    assert not missing, f"trip maps without dark-mode colors (rerun scripts/trip_maps.py): {missing}"
+
+
+@pytest.mark.parametrize("path, selector", [
+    ("", ".topo-trip-map.is-topo"),
+    ("trails/john-muir-trail/", ".topo-trail-canvas"),
+])
+def test_paper_maps_stay_light(dark, site_url, path, selector):
+    """The topo and trail maps are light paper maps, so their labels and marks keep the light colors."""
+    dark.goto(site_url + path)
+    page_paper, map_paper = dark.evaluate(
+        """(sel) => [document.documentElement, document.querySelector(sel)]
+            .map((el) => getComputedStyle(el).getPropertyValue('--paper').trim().toUpperCase())""",
+        selector,
+    )
+    assert page_paper != "#F2EBDC", "the page didn't turn dark"
+    assert map_paper == "#F2EBDC", f"{selector} took the dark paper color"
 
 
 def test_printing_from_a_dark_device_stays_light(browser, site_url):
