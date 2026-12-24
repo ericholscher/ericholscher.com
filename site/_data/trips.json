@@ -1,5 +1,38 @@
 [
   {
+    "slug": "egypt-2026",
+    "name": "Egypt, 2026",
+    "when": "November 2026",
+    "years": [
+      2026
+    ],
+    "places": [
+      "Cairo and Giza",
+      "Hurghada",
+      "Marsa Alam",
+      "Luxor",
+      "Aswan",
+      "Abu Simbel"
+    ]
+  },
+  {
+    "slug": "france-and-barcelona-2026",
+    "name": "France and Barcelona, 2026",
+    "when": "November and December 2026",
+    "years": [
+      2026
+    ],
+    "places": [
+      "Paris",
+      "Lyon",
+      "Grenoble",
+      "Les Deux Alpes",
+      "Nîmes",
+      "Collioure",
+      "Barcelona"
+    ]
+  },
+  {
     "slug": "europe-fall-2026",
     "name": "Europe, fall 2026",
     "years": [
@@ -8,15 +41,22 @@
     "places": [
       "Copenhagen",
       "Berlin",
+      "Vienna",
       "Budapest",
       "Sarajevo",
+      "Amsterdam",
       "Utrecht",
       "Picos de Europa",
       "Madrid",
       "Gesäuse National Park",
       "Dachstein and Schladming",
       "Hohe Tauern National Park",
-      "Karwendel"
+      "Karwendel",
+      "Gijón",
+      "Oviedo",
+      "Bratislava",
+      "Innsbruck",
+      "Salzburg"
     ],
     "along": [
       "Picos de Europa",
@@ -36,7 +76,10 @@
       "Lefkada",
       "Camino del Norte",
       "Bilbao",
-      "Lisbon"
+      "Lisbon",
+      "Nafpaktos",
+      "San Sebastián",
+      "Santander"
     ],
     "along": [
       "Vikos-Aoös National Park",
@@ -53,7 +96,9 @@
     "places": [
       "John Muir Trail",
       "White River National Forest",
-      "Rocky Mountain National Park"
+      "Rocky Mountain National Park",
+      "Boulder",
+      "Denver"
     ],
     "along": [
       "John Muir Trail",
@@ -70,14 +115,22 @@
     "places": [
       "Singapore",
       "Bali",
-      "Andaman coast, Thailand",
+      "Phuket",
+      "Khao Lak",
+      "Phi Phi",
+      "Ko Lanta",
+      "Ko Lipe",
       "Langkawi",
       "Raja Ampat",
+      "Manila",
       "Moalboal, Philippines",
       "Dauin, Philippines",
       "Bohol, Philippines",
       "Malapascua, Philippines",
-      "Sabah, Borneo"
+      "Kota Kinabalu",
+      "Sandakan",
+      "Ranau",
+      "Cebu, Philippines"
     ],
     "along": [
       "Thailand's Andaman coast",
@@ -102,7 +155,12 @@
       "Tokyo",
       "Himeji",
       "Nara",
-      "Miyajima"
+      "Miyajima",
+      "Yokohama",
+      "Ito",
+      "Nagoya",
+      "Okayama",
+      "Osaka"
     ],
     "along": [
       "Month in Japan by train"
@@ -120,7 +178,10 @@
       "Amboseli",
       "Diani Beach, Kenya",
       "Kakamega Forest",
-      "Nairobi"
+      "Nairobi",
+      "Lake Nakuru",
+      "Naivasha",
+      "Kisumu"
     ],
     "along": [
       "Safari in Kenya",
@@ -151,7 +212,21 @@
       "Istanbul",
       "Turkish Mediterranean coast",
       "London",
-      "Utrecht"
+      "Utrecht",
+      "Edinburgh",
+      "Inverness",
+      "Glencoe",
+      "Dublin",
+      "Galway",
+      "Clifden",
+      "Glendalough",
+      "Kolašin",
+      "Lugano",
+      "Bergamo",
+      "Ljubljana",
+      "Trieste",
+      "Antalya",
+      "Fethiye"
     ],
     "along": [
       "Cycling the Netherlands",
@@ -173,7 +248,8 @@
     ],
     "places": [
       "Camino de Costa Rica",
-      "Monteverde and Arenal"
+      "Monteverde and Arenal",
+      "San José, Costa Rica"
     ],
     "along": [
       "Camino de Costa Rica"
@@ -242,7 +318,21 @@
       "Pompeii",
       "Taghazout, Morocco",
       "Seville",
-      "Malta"
+      "Malta",
+      "Verona",
+      "Lienz",
+      "Canazei",
+      "Como",
+      "Pisa",
+      "Florence",
+      "Siena",
+      "Pienza",
+      "Salerno",
+      "Naples",
+      "Fes",
+      "Jerez",
+      "Zahara de la Sierra",
+      "Vall de Núria"
     ],
     "along": [
       "Three weeks in the Dolomites"
@@ -269,7 +359,14 @@
       "Punta Arenas",
       "Torres del Paine",
       "Buenos Aires",
-      "Salkantay pass"
+      "Salkantay pass",
+      "Arequipa",
+      "Nazca",
+      "Paracas",
+      "Cajón del Maipo",
+      "Cochamó",
+      "Puerto Natales",
+      "El Calafate"
     ],
     "along": [
       "Salkantay trek",
@@ -301,7 +398,23 @@
       "Plitvice Lakes",
       "Velebit coast",
       "Roscoff",
-      "Ondres"
+      "Ondres",
+      "Bath",
+      "Plymouth",
+      "Edinburgh",
+      "Nantes",
+      "Les Sables-d’Olonne",
+      "Royan",
+      "Biscarrosse",
+      "St. Gallen",
+      "Andermatt",
+      "Zermatt",
+      "Lucerne",
+      "Zürich",
+      "Málaga",
+      "Ronda",
+      "Šibenik",
+      "Zadar"
     ],
     "along": [
       "La Vélodyssée",
@@ -324,7 +437,14 @@
       "Angkor",
       "Taroko Gorge",
       "Taipei",
-      "Huế"
+      "Huế",
+      "Pai",
+      "Chiang Dao",
+      "Hanoi",
+      "Taitung",
+      "Kaohsiung",
+      "Maolin",
+      "Tainan"
     ],
     "along": [
       "Two weeks in Taiwan by train"
@@ -401,7 +521,14 @@
       "Taipei",
       "Bangkok",
       "Manila",
-      "Kuala Lumpur"
+      "Kuala Lumpur",
+      "Pai",
+      "Krabi",
+      "Ko Lipe",
+      "Langkawi",
+      "George Town",
+      "Tainan",
+      "Taitung"
     ]
   },
   {
@@ -413,7 +540,11 @@
     ],
     "places": [
       "Pacific Crest Trail, Campo",
-      "Mount Whitney"
+      "Mount Whitney",
+      "Idyllwild",
+      "Big Bear Lake",
+      "Wrightwood",
+      "Tehachapi"
     ],
     "along": [
       "Pacific Crest Trail"
@@ -471,7 +602,15 @@
       "Summer Lake Hot Springs",
       "Mount Adams",
       "Vancouver to Bellingham",
-      "Sawtooth Mountains"
+      "Sawtooth Mountains",
+      "Eugene, Oregon",
+      "Mount Baker",
+      "North Cascades",
+      "Victoria, British Columbia",
+      "Port Renfrew",
+      "Bellingham",
+      "Port Orford",
+      "Astoria"
     ],
     "along": [
       "Petal Pedal century",

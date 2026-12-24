@@ -223,7 +223,8 @@
     "years": [
       2015,
       2019,
-      2025
+      2025,
+      2026
     ]
   },
   {
@@ -544,7 +545,8 @@
     "lon": 139.1,
     "kind": "visited",
     "years": [
-      2025
+      2025,
+      2026
     ]
   },
   {
@@ -629,8 +631,7 @@
     "lon": 99.0,
     "kind": "visited",
     "years": [
-      2014,
-      2026
+      2014
     ],
     "note": "Diving"
   },
@@ -663,16 +664,6 @@
       2026
     ],
     "note": "Diving"
-  },
-  {
-    "name": "Sabah, Borneo",
-    "lat": 5.77,
-    "lon": 117.59,
-    "kind": "visited",
-    "years": [
-      2026
-    ],
-    "note": "Rainforest and wildlife"
   },
   {
     "name": "Long Beach",
@@ -916,7 +907,8 @@
     "kind": "visited",
     "years": [
       2014,
-      2018
+      2018,
+      2026
     ]
   },
   {
@@ -1148,7 +1140,8 @@
     "lon": 2.17,
     "kind": "visited",
     "years": [
-      2019
+      2019,
+      2026
     ]
   },
   {
@@ -1273,6 +1266,8 @@
     "lon": -123.12,
     "kind": "visited",
     "years": [
+      2013,
+      2018,
       2022
     ]
   },
@@ -1476,7 +1471,8 @@
     "lon": 120.98,
     "kind": "visited",
     "years": [
-      2014
+      2014,
+      2026
     ]
   },
   {
@@ -1513,7 +1509,8 @@
     "lon": 2.35,
     "kind": "visited",
     "years": [
-      2014
+      2014,
+      2026
     ]
   },
   {
@@ -1558,7 +1555,8 @@
     "lon": -69.89,
     "kind": "visited",
     "years": [
-      2016
+      2016,
+      2025
     ]
   },
   {
@@ -1723,6 +1721,7 @@
     "lon": -81.69,
     "kind": "visited",
     "years": [
+      2018,
       2019
     ]
   },
@@ -1813,6 +1812,7 @@
     "lon": 99.8,
     "kind": "visited",
     "years": [
+      2014,
       2026
     ]
   },
@@ -1832,6 +1832,1076 @@
     "kind": "visited",
     "years": [
       2026
+    ]
+  },
+  {
+    "name": "Phuket",
+    "lat": 7.88,
+    "lon": 98.39,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Khao Lak",
+    "lat": 8.64,
+    "lon": 98.25,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Phi Phi",
+    "lat": 7.74,
+    "lon": 98.77,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Ko Lanta",
+    "lat": 7.55,
+    "lon": 99.06,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Ko Lipe",
+    "lat": 6.49,
+    "lon": 99.3,
+    "kind": "visited",
+    "years": [
+      2014,
+      2026
+    ]
+  },
+  {
+    "name": "Cebu, Philippines",
+    "lat": 10.31,
+    "lon": 123.89,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Kota Kinabalu",
+    "lat": 5.98,
+    "lon": 116.07,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Sandakan",
+    "lat": 5.84,
+    "lon": 118.12,
+    "kind": "visited",
+    "years": [
+      2026
+    ],
+    "note": "Rainforest and wildlife"
+  },
+  {
+    "name": "Ranau",
+    "lat": 5.95,
+    "lon": 116.66,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Nafpaktos",
+    "lat": 38.39,
+    "lon": 21.83,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "San Sebastián",
+    "lat": 43.32,
+    "lon": -1.98,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Santander",
+    "lat": 43.46,
+    "lon": -3.81,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Boulder",
+    "lat": 40.01,
+    "lon": -105.27,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Denver",
+    "lat": 39.74,
+    "lon": -104.99,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "San Diego",
+    "lat": 32.72,
+    "lon": -117.16,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Gijón",
+    "lat": 43.53,
+    "lon": -5.66,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Oviedo",
+    "lat": 43.36,
+    "lon": -5.84,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Bratislava",
+    "lat": 48.15,
+    "lon": 17.11,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Innsbruck",
+    "lat": 47.27,
+    "lon": 11.4,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Salzburg",
+    "lat": 47.8,
+    "lon": 13.04,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Vienna",
+    "lat": 48.21,
+    "lon": 16.37,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Hurghada",
+    "lat": 27.26,
+    "lon": 33.81,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Marsa Alam",
+    "lat": 25.07,
+    "lon": 34.9,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Luxor",
+    "lat": 25.69,
+    "lon": 32.64,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Aswan",
+    "lat": 24.09,
+    "lon": 32.9,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Abu Simbel",
+    "lat": 22.34,
+    "lon": 31.63,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Cairo and Giza",
+    "lat": 30.03,
+    "lon": 31.2,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Lyon",
+    "lat": 45.76,
+    "lon": 4.84,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Grenoble",
+    "lat": 45.19,
+    "lon": 5.72,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Les Deux Alpes",
+    "lat": 45.01,
+    "lon": 6.12,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Nîmes",
+    "lat": 43.84,
+    "lon": 4.36,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Collioure",
+    "lat": 42.53,
+    "lon": 3.08,
+    "kind": "visited",
+    "years": [
+      2026
+    ]
+  },
+  {
+    "name": "Pai",
+    "lat": 19.36,
+    "lon": 98.44,
+    "kind": "visited",
+    "years": [
+      2014,
+      2018
+    ]
+  },
+  {
+    "name": "Chiang Dao",
+    "lat": 19.37,
+    "lon": 98.96,
+    "kind": "visited",
+    "years": [
+      2018
+    ]
+  },
+  {
+    "name": "Hanoi",
+    "lat": 21.03,
+    "lon": 105.85,
+    "kind": "visited",
+    "years": [
+      2018
+    ]
+  },
+  {
+    "name": "Taitung",
+    "lat": 22.76,
+    "lon": 121.14,
+    "kind": "visited",
+    "years": [
+      2014,
+      2018
+    ]
+  },
+  {
+    "name": "Kaohsiung",
+    "lat": 22.63,
+    "lon": 120.3,
+    "kind": "visited",
+    "years": [
+      2018
+    ]
+  },
+  {
+    "name": "Maolin",
+    "lat": 22.89,
+    "lon": 120.66,
+    "kind": "visited",
+    "years": [
+      2018
+    ]
+  },
+  {
+    "name": "Tainan",
+    "lat": 23.0,
+    "lon": 120.21,
+    "kind": "visited",
+    "years": [
+      2014,
+      2018
+    ]
+  },
+  {
+    "name": "Bath",
+    "lat": 51.38,
+    "lon": -2.36,
+    "kind": "visited",
+    "years": [
+      2018
+    ]
+  },
+  {
+    "name": "Plymouth",
+    "lat": 50.37,
+    "lon": -4.14,
+    "kind": "visited",
+    "years": [
+      2018
+    ]
+  },
+  {
+    "name": "Edinburgh",
+    "lat": 55.95,
+    "lon": -3.19,
+    "kind": "visited",
+    "years": [
+      2018,
+      2025
+    ]
+  },
+  {
+    "name": "Nantes",
+    "lat": 47.22,
+    "lon": -1.55,
+    "kind": "visited",
+    "years": [
+      2018
+    ]
+  },
+  {
+    "name": "Les Sables-d’Olonne",
+    "lat": 46.5,
+    "lon": -1.78,
+    "kind": "visited",
+    "years": [
+      2018
+    ]
+  },
+  {
+    "name": "Royan",
+    "lat": 45.62,
+    "lon": -1.03,
+    "kind": "visited",
+    "years": [
+      2018
+    ]
+  },
+  {
+    "name": "Biscarrosse",
+    "lat": 44.39,
+    "lon": -1.16,
+    "kind": "visited",
+    "years": [
+      2018
+    ]
+  },
+  {
+    "name": "St. Gallen",
+    "lat": 47.42,
+    "lon": 9.38,
+    "kind": "visited",
+    "years": [
+      2018
+    ]
+  },
+  {
+    "name": "Andermatt",
+    "lat": 46.63,
+    "lon": 8.59,
+    "kind": "visited",
+    "years": [
+      2018
+    ]
+  },
+  {
+    "name": "Zermatt",
+    "lat": 46.02,
+    "lon": 7.75,
+    "kind": "visited",
+    "years": [
+      2018
+    ]
+  },
+  {
+    "name": "Lucerne",
+    "lat": 47.05,
+    "lon": 8.31,
+    "kind": "visited",
+    "years": [
+      2018
+    ]
+  },
+  {
+    "name": "Zürich",
+    "lat": 47.37,
+    "lon": 8.54,
+    "kind": "visited",
+    "years": [
+      2018
+    ]
+  },
+  {
+    "name": "Málaga",
+    "lat": 36.72,
+    "lon": -4.42,
+    "kind": "visited",
+    "years": [
+      2018
+    ]
+  },
+  {
+    "name": "Ronda",
+    "lat": 36.74,
+    "lon": -5.17,
+    "kind": "visited",
+    "years": [
+      2018
+    ]
+  },
+  {
+    "name": "Šibenik",
+    "lat": 43.73,
+    "lon": 15.9,
+    "kind": "visited",
+    "years": [
+      2018
+    ]
+  },
+  {
+    "name": "Zadar",
+    "lat": 44.12,
+    "lon": 15.23,
+    "kind": "visited",
+    "years": [
+      2018
+    ]
+  },
+  {
+    "name": "Arequipa",
+    "lat": -16.4,
+    "lon": -71.54,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Nazca",
+    "lat": -14.83,
+    "lon": -74.94,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Paracas",
+    "lat": -13.84,
+    "lon": -76.25,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Cajón del Maipo",
+    "lat": -33.64,
+    "lon": -70.35,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Cochamó",
+    "lat": -41.44,
+    "lon": -72.2,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Puerto Natales",
+    "lat": -51.73,
+    "lon": -72.51,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "El Calafate",
+    "lat": -50.34,
+    "lon": -72.27,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Verona",
+    "lat": 45.44,
+    "lon": 10.99,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Lienz",
+    "lat": 46.83,
+    "lon": 12.77,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Canazei",
+    "lat": 46.48,
+    "lon": 11.77,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Como",
+    "lat": 45.81,
+    "lon": 9.08,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Pisa",
+    "lat": 43.72,
+    "lon": 10.4,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Florence",
+    "lat": 43.77,
+    "lon": 11.25,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Siena",
+    "lat": 43.32,
+    "lon": 11.33,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Pienza",
+    "lat": 43.08,
+    "lon": 11.68,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Salerno",
+    "lat": 40.68,
+    "lon": 14.77,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Naples",
+    "lat": 40.85,
+    "lon": 14.27,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Fes",
+    "lat": 34.03,
+    "lon": -5.0,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Jerez",
+    "lat": 36.69,
+    "lon": -6.14,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Zahara de la Sierra",
+    "lat": 36.84,
+    "lon": -5.39,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Vall de Núria",
+    "lat": 42.4,
+    "lon": 2.15,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "San José, Costa Rica",
+    "lat": 9.93,
+    "lon": -84.08,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Inverness",
+    "lat": 57.48,
+    "lon": -4.22,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Glencoe",
+    "lat": 56.68,
+    "lon": -5.1,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Dublin",
+    "lat": 53.35,
+    "lon": -6.26,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Galway",
+    "lat": 53.27,
+    "lon": -9.05,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Clifden",
+    "lat": 53.49,
+    "lon": -10.02,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Glendalough",
+    "lat": 53.01,
+    "lon": -6.33,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Kolašin",
+    "lat": 42.82,
+    "lon": 19.52,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Lugano",
+    "lat": 46.0,
+    "lon": 8.95,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Bergamo",
+    "lat": 45.7,
+    "lon": 9.67,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Ljubljana",
+    "lat": 46.05,
+    "lon": 14.51,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Trieste",
+    "lat": 45.65,
+    "lon": 13.77,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Antalya",
+    "lat": 36.89,
+    "lon": 30.7,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Fethiye",
+    "lat": 36.62,
+    "lon": 29.12,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Lake Nakuru",
+    "lat": -0.37,
+    "lon": 36.09,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Naivasha",
+    "lat": -0.72,
+    "lon": 36.43,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Kisumu",
+    "lat": -0.09,
+    "lon": 34.77,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Yokohama",
+    "lat": 35.45,
+    "lon": 139.64,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Ito",
+    "lat": 34.93,
+    "lon": 139.11,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Nagoya",
+    "lat": 35.17,
+    "lon": 136.9,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Okayama",
+    "lat": 34.66,
+    "lon": 133.93,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Osaka",
+    "lat": 34.69,
+    "lon": 135.5,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Idyllwild",
+    "lat": 33.74,
+    "lon": -116.71,
+    "kind": "visited",
+    "years": [
+      2013
+    ]
+  },
+  {
+    "name": "Big Bear Lake",
+    "lat": 34.24,
+    "lon": -116.91,
+    "kind": "visited",
+    "years": [
+      2013
+    ]
+  },
+  {
+    "name": "Wrightwood",
+    "lat": 34.36,
+    "lon": -117.63,
+    "kind": "visited",
+    "years": [
+      2013
+    ]
+  },
+  {
+    "name": "Tehachapi",
+    "lat": 35.13,
+    "lon": -118.45,
+    "kind": "visited",
+    "years": [
+      2013
+    ]
+  },
+  {
+    "name": "Eugene, Oregon",
+    "lat": 44.05,
+    "lon": -123.09,
+    "kind": "visited",
+    "years": [
+      2013
+    ]
+  },
+  {
+    "name": "Mount Baker",
+    "lat": 48.85,
+    "lon": -121.7,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "North Cascades",
+    "lat": 48.67,
+    "lon": -121.1,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Victoria, British Columbia",
+    "lat": 48.45,
+    "lon": -123.36,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Port Renfrew",
+    "lat": 48.55,
+    "lon": -124.42,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Bellingham",
+    "lat": 48.75,
+    "lon": -122.48,
+    "kind": "visited",
+    "years": [
+      2019
+    ]
+  },
+  {
+    "name": "Charleston",
+    "lat": 32.78,
+    "lon": -79.93,
+    "kind": "visited",
+    "years": [
+      2013
+    ]
+  },
+  {
+    "name": "Savannah",
+    "lat": 32.08,
+    "lon": -81.09,
+    "kind": "visited",
+    "years": [
+      2013
+    ]
+  },
+  {
+    "name": "Key West",
+    "lat": 24.56,
+    "lon": -81.78,
+    "kind": "visited",
+    "years": [
+      2013
+    ]
+  },
+  {
+    "name": "San Francisco",
+    "lat": 37.77,
+    "lon": -122.42,
+    "kind": "visited",
+    "years": [
+      2013,
+      2014,
+      2025
+    ]
+  },
+  {
+    "name": "Sosúa",
+    "lat": 19.75,
+    "lon": -70.52,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Río San Juan",
+    "lat": 19.64,
+    "lon": -70.08,
+    "kind": "visited",
+    "years": [
+      2025
+    ]
+  },
+  {
+    "name": "Krabi",
+    "lat": 8.06,
+    "lon": 98.92,
+    "kind": "visited",
+    "years": [
+      2014
+    ]
+  },
+  {
+    "name": "George Town",
+    "lat": 5.41,
+    "lon": 100.33,
+    "kind": "visited",
+    "years": [
+      2014
+    ]
+  },
+  {
+    "name": "Port Orford",
+    "lat": 42.75,
+    "lon": -124.5,
+    "kind": "visited",
+    "years": [
+      2014
+    ]
+  },
+  {
+    "name": "Astoria",
+    "lat": 46.19,
+    "lon": -123.83,
+    "kind": "visited",
+    "years": [
+      2014
     ]
   }
 ]
