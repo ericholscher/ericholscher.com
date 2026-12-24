@@ -68,8 +68,9 @@
   var TIMEOUT = 10000;
   var PADDING = { top: 40, bottom: 40, left: 40, right: 60 };
 
-  // The site's tokens (topo.css); the map's style needs them as values.
-  var css = getComputedStyle(document.documentElement);
+  // The site's tokens (topo.css); the map's style needs them as values. Read from the map, which keeps
+  // the light paper colors in dark mode.
+  var css = getComputedStyle(figure.querySelector('.topo-trail-canvas') || document.documentElement);
   function token(name, fallback) { return (css.getPropertyValue(name) || '').trim() || fallback; }
   var C = {
     paper: token('--paper', '#F2EBDC'), hero: token('--hero', '#EBE2CD'), ink: token('--ink', '#332A20'),

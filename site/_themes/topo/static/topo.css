@@ -7,7 +7,9 @@
 @font-face { font-family: "IBM Plex Sans"; font-style: italic; font-weight: 100 700; font-display: optional; src: url("fonts/IBMPlexSans-Italic.woff2") format("woff2"); }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: optional; src: url("fonts/IBMPlexMono-Regular.woff2") format("woff2"); }
 
-:root {
+/* The colors. The topo trip maps and trail maps are light paper maps drawn with these values, so they
+   keep them in dark mode too, like a paper map on a dark table; their labels and marks follow. */
+:root, .topo-trip-map.is-topo, .topo-trail-canvas {
   --paper: #F2EBDC;
   --paper-2: #E8DFCB;
   --hero: #EBE2CD;
@@ -32,6 +34,12 @@
   --land: #DCD2BA;
   --land-edge: #C9BD9F;
   --mark-snow: #F2EBDC;
+  /* Umber and forest when used for text or thin lines, not fills. Dark mode lightens these and keeps the fills. */
+  --sign-ink: #4F3520;
+  --forest-ink: #255A42;
+  --shadow: #332A20;
+}
+:root {
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -45,6 +53,42 @@
 }
 @media (max-width: 760px) { :root { --gutter: 18px; } }
 
+/* Dark mode follows the system setting: the same trail at night. Paper goes to a dark umber, ink to linen,
+   and links and accents lighten so they keep their contrast. The signs (masthead, plaques, buttons, footer)
+   stay the same painted wood and forest green. Screen only: printing from a dark-mode device gets the
+   light colors, since paper is white whatever the screen is set to. Browsers without color-mix() (before
+   2023) stay light: the dark values lean on it for every see-through tint. */
+:root { color-scheme: light; }
+@supports (color: color-mix(in srgb, red, blue)) { :root { color-scheme: light dark; } }
+@media screen and (prefers-color-scheme: dark) { @supports (color: color-mix(in srgb, red, blue)) {
+  :root {
+    --paper: #1D1913;
+    --paper-2: #2A241B;
+    --hero: #221D16;
+    --ink: #F0E8D8;
+    --text: #DDD4C2;
+    --text-2: #C2B7A2;
+    --muted: #A69B86;
+    --rule: #3A3228;
+    --rule-strong: #5C503E;
+    --link: #82C29C;
+    --link-hover: #E8A56F;
+    --contour: #C99A4E;
+    --blaze: #DB7B3E;
+    --sign: #4F3520;
+    --sign-2: #2E1E10;
+    --forest: #2B6449;
+    --forest-dark: #225239;
+    --card: #25201A;
+    --field: #2A241B;
+    --land: #3A3227;
+    --land-edge: #5A4E3C;
+    --sign-ink: #DDB878;
+    --forest-ink: #82C29C;
+    --shadow: #000000;
+  }
+} }
+
 html { background: var(--paper); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -57,7 +101,8 @@ body {
   display: flex;
   flex-direction: column;
 }
-a { color: var(--link); text-decoration: none; border-bottom: 1px solid rgba(46, 107, 74, .4); }
+/* Each color-mix() that matters for reading has an rgba() line before it for browsers older than 2023. */
+a { color: var(--link); text-decoration: none; border-bottom: 1px solid rgba(46, 107, 74, .4); border-bottom: 1px solid color-mix(in srgb, var(--link) 40%, transparent); }
 a:hover { color: var(--link-hover); border-bottom-color: var(--link-hover); }
 img { max-width: 100%; height: auto; }
 /* Skip link: hidden until a keyboard user tabs to it, then a sign at the top left. */
@@ -129,11 +174,12 @@ img { max-width: 100%; height: auto; }
 .topo-hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(90deg, var(--hero) 0%, rgba(235,226,205,.82) 38%, rgba(235,226,205,.25) 72%, rgba(235,226,205,0) 100%);
+  background: linear-gradient(90deg, var(--hero) 0%, color-mix(in srgb, var(--hero) 82%, transparent) 38%, color-mix(in srgb, var(--hero) 25%, transparent) 72%, color-mix(in srgb, var(--hero) 0%, transparent) 100%);
 }
 .topo-hero-copy { max-width: 620px; }
 .topo-hero-copy h1 {
   font-family: var(--serif); font-weight: 500; font-size: 44px; line-height: 1.1;
-  letter-spacing: -0.01em; color: var(--sign); margin: 0 0 16px;
+  letter-spacing: -0.01em; color: var(--sign-ink); margin: 0 0 16px;
 }
 .topo-hero-copy p { font-size: 18px; line-height: 1.6; color: var(--text); margin: 0 0 12px; }
 .topo-hero-copy p:last-child { margin-bottom: 0; }
@@ -142,7 +188,7 @@ img { max-width: 100%; height: auto; }
 @media (max-width: 760px) {
   .topo-hero { padding-top: 28px; padding-bottom: 36px; }
   .topo-hero::before { opacity: .34; background-position: 55% 50%; }
-  .topo-hero::after { background: linear-gradient(180deg, rgba(235,226,205,.55) 0%, rgba(235,226,205,.55) 100%); }
+  .topo-hero::after { background: rgba(235,226,205,.55); background: color-mix(in srgb, var(--hero) 55%, transparent); }
   .topo-hero-copy h1 { font-size: 32px; }
   .topo-hero-copy p { font-size: 17px; }
   .topo-map-credit { position: static; display: block; margin-top: 14px; }
@@ -150,7 +196,7 @@ img { max-width: 100%; height: auto; }
 
 /* Recent posts (home) */
 .topo-recent-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; margin-bottom: 6px; }
-.topo-recent-head h2 { font-family: var(--sans); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin: 0; color: var(--sign-text); background: var(--sign); padding: 6px 12px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--sign-2), inset 0 0 0 2px rgba(219,166,62,.55); }
+.topo-recent-head h2 { font-family: var(--sans); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin: 0; color: var(--sign-text); background: var(--sign); padding: 6px 12px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--sign-2), inset 0 0 0 2px color-mix(in srgb, var(--sign-gold) 55%, transparent); }
 .topo-entry {
   display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 20px;
   align-items: baseline; padding: 22px 0; border-top: 1px solid var(--rule);
@@ -284,11 +330,11 @@ div[class^="highlight-"] { margin: 0 0 1.2em; }
 .body .topo-cta-actions, .topo-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 !important; }
 .topo-pitch { margin-top: 48px; }
 .body .topo-pitch p, .topo-pitch p { margin: 0; }
-.topo-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; box-sizing: border-box; border: 0; border-radius: 3px; background: var(--forest); color: var(--sign-text); font-family: var(--sans); font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2), inset 0 0 0 2px rgba(219,166,62,.55); }
+.topo-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; box-sizing: border-box; border: 0; border-radius: 3px; background: var(--forest); color: var(--sign-text); font-family: var(--sans); font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2), inset 0 0 0 2px color-mix(in srgb, var(--sign-gold) 55%, transparent); }
 .topo-button:hover { background: var(--forest-dark); color: var(--sign-text); border-bottom: 0; }
 .topo-button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.topo-button-quiet { background: transparent; color: var(--forest); box-shadow: inset 0 0 0 1px var(--forest); }
-.topo-button-quiet:hover { background: rgba(37,90,66,.08); color: var(--forest); }
+.topo-button-quiet { background: transparent; color: var(--forest-ink); box-shadow: inset 0 0 0 1px var(--forest-ink); }
+.topo-button-quiet:hover { background: color-mix(in srgb, var(--forest) 8%, transparent); color: var(--forest-ink); }
 /* Older and newer posts, under the reply card. */
 .topo-postnav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 8px 0 0; padding-top: 18px; border-top: 1px solid var(--rule); }
 .topo-postnav a { display: flex; flex-direction: column; gap: 2px; min-height: 44px; border-bottom: 0; }
@@ -360,7 +406,7 @@ ul.postlist p.ablog-post-excerpt { font-size: 16px; color: var(--text-2); margin
 .topo-pager-pages li { margin: 0; }
 .topo-pager-pages a, .topo-pager-pages span { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; padding: 0 6px; box-sizing: border-box; border: 1px solid var(--rule-strong); border-radius: 3px; }
 .topo-pager-pages a { color: var(--text); }
-.topo-pager-pages a:hover { border-color: var(--sign); color: var(--link-hover); }
+.topo-pager-pages a:hover { border-color: var(--sign-ink); color: var(--link-hover); }
 .topo-pager-pages span[aria-current] { background: var(--sign); border-color: var(--sign); color: var(--sign-text); }
 .topo-popular + .topo-recent { margin-top: 44px; }
 .topo-popular + .topo-recent .topo-recent-head { margin-bottom: 14px; }
@@ -404,7 +450,7 @@ ul.postlist p.ablog-post-excerpt { font-size: 16px; color: var(--text-2); margin
 .topo-landing-intro { font-size: 18px; line-height: 1.6; color: var(--text-2); max-width: var(--measure); margin: 0 0 28px; }
 .topo-collection .topo-recent-head { margin-top: 36px; }
 .body .topo-recent-head h2,
-.body .topo-plaque, .topo-plaque { font-family: var(--sans); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4; margin: 0 0 16px; color: var(--sign-text); background: var(--sign); padding: 6px 12px; border-radius: 3px; display: inline-block; box-shadow: inset 0 0 0 1px var(--sign-2), inset 0 0 0 2px rgba(219,166,62,.55); }
+.body .topo-plaque, .topo-plaque { font-family: var(--sans); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4; margin: 0 0 16px; color: var(--sign-text); background: var(--sign); padding: 6px 12px; border-radius: 3px; display: inline-block; box-shadow: inset 0 0 0 1px var(--sign-2), inset 0 0 0 2px color-mix(in srgb, var(--sign-gold) 55%, transparent); }
 /* The section signs: routed letters on a board, an edge, a gold inset line, and a bolt at each end,
    like a trailhead sign. */
 .topo-recent-head h2, .body .topo-plaque, .topo-plaque {
@@ -414,18 +460,18 @@ ul.postlist p.ablog-post-excerpt { font-size: 16px; color: var(--text-2); margin
     radial-gradient(circle at 12px 50%, var(--sign-gold) 0 2px, var(--sign-2) 2.5px 3px, transparent 3.5px),
     radial-gradient(circle at calc(100% - 12px) 50%, var(--sign-gold) 0 2px, var(--sign-2) 2.5px 3px, transparent 3.5px),
     var(--sign);
-  box-shadow: inset 0 0 0 2px var(--sign), inset 0 0 0 3px color-mix(in srgb, var(--sign-gold) 60%, transparent), 0 2px 0 color-mix(in srgb, var(--ink) 30%, transparent);
+  box-shadow: inset 0 0 0 2px var(--sign), inset 0 0 0 3px color-mix(in srgb, var(--sign-gold) 60%, transparent), 0 2px 0 color-mix(in srgb, var(--shadow) 30%, transparent);
   text-shadow: 0 1px 0 var(--sign-2), 0 -1px 0 color-mix(in srgb, var(--sign-text) 20%, transparent);
 }
 .topo-catalog-block h2 { font-size: 24px; margin: 18px 0 0; }
 .body .topo-archive-year h2, .topo-archive-year h2 { font-size: 28px; margin: 28px 0 10px; }
-.topo-archive-year h2 a { color: var(--sign); border-bottom: 0; }
+.topo-archive-year h2 a { color: var(--sign-ink); border-bottom: 0; }
 
 /* Adventures: the long ones, then a map, then a year-by-year log grouped by the same trips */
 .topo-features { margin: 8px 0 32px; }
 /* One row per year: the year, then that year's long ones. */
 .body .topo-feature-list, .topo-feature-list { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 0 14px; margin: 0; }
-.body .topo-feature-list dt, .topo-feature-list dt { font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.4; color: var(--sign); margin: 0; padding: 6px 0; border-top: 1px solid var(--rule); }
+.body .topo-feature-list dt, .topo-feature-list dt { font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.4; color: var(--sign-ink); margin: 0; padding: 6px 0; border-top: 1px solid var(--rule); }
 .body .topo-feature-list dd, .topo-feature-list dd { margin: 0; padding: 6px 0; border-top: 1px solid var(--rule); font-family: var(--serif); font-size: 20px; line-height: 1.4; }
 .topo-feature-list dd a { color: var(--ink); }
 .topo-feature-list dd a:hover { color: var(--link-hover); }
@@ -436,7 +482,7 @@ ul.postlist p.ablog-post-excerpt { font-size: 16px; color: var(--text-2); margin
 .topo-log .topo-plaque { margin-bottom: 8px; }
 .topo-log-year { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 0 14px; border-top: 1px solid var(--rule); padding: 10px 0 14px; }
 .topo-log-year[hidden] { display: none; }
-.body .topo-log-yearnum, .topo-log-yearnum { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1; color: var(--sign); margin: 10px 0 0; scroll-margin-top: 16px; }
+.body .topo-log-yearnum, .topo-log-yearnum { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1; color: var(--sign-ink); margin: 10px 0 0; scroll-margin-top: 16px; }
 .topo-log-body { min-width: 0; }
 @media (max-width: 640px) {
   .topo-log-year { grid-template-columns: minmax(0, 1fr); }
@@ -450,7 +496,7 @@ ul.postlist p.ablog-post-excerpt { font-size: 16px; color: var(--text-2); margin
 .topo-trip > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 16px; gap: 2px 12px; padding: 10px 0; }
 .topo-trip > summary::-webkit-details-marker { display: none; }
 .topo-trip > summary > span { grid-column: 1; }
-.topo-trip > summary::after { content: ""; grid-column: 2; grid-row: 1; align-self: center; width: 7px; height: 7px; border-right: 2px solid var(--sign); border-bottom: 2px solid var(--sign); transform: rotate(45deg); margin-top: -4px; }
+.topo-trip > summary::after { content: ""; grid-column: 2; grid-row: 1; align-self: center; width: 7px; height: 7px; border-right: 2px solid var(--sign-ink); border-bottom: 2px solid var(--sign-ink); transform: rotate(45deg); margin-top: -4px; }
 .topo-trip[open] > summary::after { transform: rotate(225deg); margin-top: 4px; }
 .topo-trip > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .topo-trip-name { font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.2; color: var(--ink); }
@@ -472,13 +518,13 @@ ul.postlist p.ablog-post-excerpt { font-size: 16px; color: var(--text-2); margin
 .topo-trip-live .maplibregl-ctrl-attrib { font-size: 11px; }
 .body .topo-tl-list, .topo-tl-list { list-style: none; margin: 0; padding: 0; }
 .topo-tl-item { position: relative; padding: 0 0 14px 22px; margin: 0; }
-.topo-tl-item::before { content: ""; position: absolute; left: 2px; top: 7px; width: 9px; height: 9px; background: var(--paper); border: 2px solid var(--sign); box-sizing: border-box; transform: rotate(45deg); }
+.topo-tl-item::before { content: ""; position: absolute; left: 2px; top: 7px; width: 9px; height: 9px; background: var(--paper); border: 2px solid var(--sign-ink); box-sizing: border-box; transform: rotate(45deg); }
 .topo-tl-item.is-long::before { background: var(--sign); border-color: var(--sign-gold); }
 .body .topo-tl-item h4, .topo-tl-item h4 { font-family: var(--serif); font-weight: 500; font-size: 18px; line-height: 1.2; margin: 0 0 4px; color: var(--ink); }
 .topo-tl-item h4 a { color: var(--ink); border-bottom: 0; }
 .topo-tl-item h4 a:hover { color: var(--link-hover); }
 .topo-tl-meta { font-family: var(--sans); font-size: 14px; color: var(--muted); margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-.topo-kind-thru-hike, .topo-kind-trek { color: var(--forest); border-color: var(--forest) !important; }
+.topo-kind-thru-hike, .topo-kind-trek { color: var(--forest-ink); border-color: var(--forest-ink) !important; }
 .body .topo-tl-note, .topo-tl-note { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-2); max-width: 60ch; }
 .body .topo-log-label, .topo-log-label { font-family: var(--sans); font-weight: 600; font-size: 14px; color: var(--muted); margin: 0 8px 0 0; }
 .body .topo-log-placelist, .topo-log-placelist { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
@@ -500,7 +546,7 @@ a.topo-kind:hover { color: var(--link-hover); border-color: var(--link-hover) !i
   .topo-log-kinds .topo-kind { flex: none; }
 }
 .topo-trip-gist-item { white-space: nowrap; }
-.topo-kind-long { color: var(--sign); border-color: var(--sign) !important; }
+.topo-kind-long { color: var(--sign-ink); border-color: var(--sign-ink) !important; }
 .topo-kind-count { color: var(--muted); margin-left: 5px; }
 .topo-log-kinds a.is-active { background: var(--sign); border-color: var(--sign) !important; color: var(--sign-text); }
 .topo-log-kinds a.is-active .topo-kind-count { color: var(--sign-gold); }
@@ -557,7 +603,7 @@ a.topo-kind:hover { color: var(--link-hover); border-color: var(--link-hover) !i
 .topo-map-zoombox { position: absolute; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 4px; }
 .topo-map-zoombox[hidden] { display: none; }
 .topo-map-frame { -webkit-user-select: none; user-select: none; }
-.topo-map-zoom { width: 32px; height: 32px; padding: 0; font: inherit; font-size: 18px; line-height: 1; border: 1px solid var(--sign); border-radius: 3px; background: var(--sign); color: var(--sign-text); cursor: pointer; box-shadow: 0 1px 3px rgba(51,42,32,.25); }
+.topo-map-zoom { width: 32px; height: 32px; padding: 0; font: inherit; font-size: 18px; line-height: 1; border: 1px solid var(--sign); border-radius: 3px; background: var(--sign); color: var(--sign-text); cursor: pointer; box-shadow: 0 1px 3px color-mix(in srgb, var(--shadow) 25%, transparent); }
 .topo-map-zoom:hover { background: var(--sign-2); }
 .topo-map-zoom:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .topo-map-frame { position: relative; }
@@ -571,13 +617,13 @@ a.topo-kind:hover { color: var(--link-hover); border-color: var(--link-hover) !i
 .topo-pin-dot { stroke: var(--paper); stroke-width: 1.5; vector-effect: non-scaling-stroke; transition: opacity .15s ease; }
 .topo-pin.is-dim .topo-pin-dot { opacity: .15; }
 .topo-pin.is-active .topo-pin-dot, .topo-pin.is-hover .topo-pin-dot { stroke: var(--ink); stroke-width: 2.5; }
-.topo-map-tip { position: absolute; z-index: 2; pointer-events: none; max-width: min(280px, calc(100% - 8px)); padding: 5px 9px; border-radius: 3px; background: var(--sign); color: var(--sign-text); font-size: 14px; line-height: 1.35; box-shadow: 0 2px 6px rgba(51,42,32,.3); }
+.topo-map-tip { position: absolute; z-index: 2; pointer-events: none; max-width: min(280px, calc(100% - 8px)); padding: 5px 9px; border-radius: 3px; background: var(--sign); color: var(--sign-text); font-size: 14px; line-height: 1.35; box-shadow: 0 2px 6px color-mix(in srgb, var(--shadow) 30%, transparent); }
 .topo-map-tip[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .topo-pin-dot { transition: none; } }
-.topo-pin-lived .topo-pin-dot { fill: var(--sign); }
-.topo-pin-hiked .topo-pin-dot { fill: var(--forest); }
+.topo-pin-lived .topo-pin-dot { fill: var(--sign-ink); }
+.topo-pin-hiked .topo-pin-dot { fill: var(--forest-ink); }
 .topo-pin-visited .topo-pin-dot { fill: var(--blaze); }
-.topo-map-expand { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-family: var(--sans); font-size: 14px; padding: 5px 10px; min-height: 32px; border: 1px solid var(--sign); border-radius: 3px; background: var(--sign); color: var(--sign-text); cursor: pointer; box-shadow: 0 1px 3px rgba(51,42,32,.25); }
+.topo-map-expand { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-family: var(--sans); font-size: 14px; padding: 5px 10px; min-height: 32px; border: 1px solid var(--sign); border-radius: 3px; background: var(--sign); color: var(--sign-text); cursor: pointer; box-shadow: 0 1px 3px color-mix(in srgb, var(--shadow) 25%, transparent); }
 .topo-map-expand[hidden] { display: none; }
 .topo-map-expand:hover { background: var(--sign-2); }
 .body .topo-map-readout, .topo-map-readout { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--text-2); min-height: 1.5em; }
@@ -585,8 +631,8 @@ a.topo-kind:hover { color: var(--link-hover); border-color: var(--link-hover) !i
 .topo-map-readout strong { color: var(--ink); font-weight: 600; }
 .topo-map-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--sans); font-size: 14px; color: var(--muted); margin: 8px 0 0; }
 .topo-legend::before, .topo-dot { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
-.topo-legend-lived::before, .topo-dot-lived { background: var(--sign); }
-.topo-legend-hiked::before, .topo-dot-hiked { background: var(--forest); }
+.topo-legend-lived::before, .topo-dot-lived { background: var(--sign-ink); }
+.topo-legend-hiked::before, .topo-dot-hiked { background: var(--forest-ink); }
 .topo-legend-visited::before, .topo-dot-visited { background: var(--blaze); }
 .topo-home-line { margin: 10px 0 0; font-size: 14px; color: var(--text-2); }
 .topo-home-place { color: var(--ink); }
@@ -642,18 +688,18 @@ html.topo-map-open, html.topo-map-open body { overflow: hidden; }
 .topo-trail-map.is-live .topo-trail-marks { display: none; }
 .topo-trail-canvas:fullscreen { background: var(--paper); }
 .topo-trail-canvas:fullscreen .topo-trail-live { border: 0; border-radius: 0; }
-.topo-trail-3d { position: absolute; top: 10px; left: 10px; z-index: 2; min-width: 44px; min-height: 32px; padding: 0 10px; font-family: var(--sans); font-size: 12px; letter-spacing: .08em; color: var(--sign-text); background: var(--sign); border: 0; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--sign-2), inset 0 0 0 2px rgba(219,166,62,.55); cursor: pointer; }
+.topo-trail-3d { position: absolute; top: 10px; left: 10px; z-index: 2; min-width: 44px; min-height: 32px; padding: 0 10px; font-family: var(--sans); font-size: 12px; letter-spacing: .08em; color: var(--sign-text); background: var(--sign); border: 0; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--sign-2), inset 0 0 0 2px color-mix(in srgb, var(--sign-gold) 55%, transparent); cursor: pointer; }
 .topo-trail-3d[aria-pressed="true"] { background: var(--forest); }
-.topo-trail-map-photo { display: block; width: 12px; height: 12px; padding: 0; border: 0; border-radius: 2px; background: var(--sign); cursor: pointer; box-shadow: inset 0 0 0 1px rgba(219,166,62,.55), 0 0 0 2px var(--paper); }
+.topo-trail-map-photo { display: block; width: 12px; height: 12px; padding: 0; border: 0; border-radius: 2px; background: var(--sign); cursor: pointer; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sign-gold) 55%, transparent), 0 0 0 2px var(--paper); }
 /* A bigger target than it looks, for a finger. */
 .topo-trail-map-photo::after { content: ""; position: absolute; inset: -12px; }
 .topo-trail-map-photo:hover, .topo-trail-map-photo:focus-visible { background: var(--link-hover); }
 .topo-trail-cursor { width: 12px; height: 12px; border-radius: 50%; background: var(--blaze); box-shadow: 0 0 0 2px var(--paper); pointer-events: none; }
-.topo-trail-cursor::after { content: attr(data-label); position: absolute; left: 16px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-family: var(--sans); font-size: 12px; color: var(--ink); background: var(--paper); padding: 2px 5px; border-radius: 2px; box-shadow: 0 1px 3px rgba(51,42,32,.2); }
+.topo-trail-cursor::after { content: attr(data-label); position: absolute; left: 16px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-family: var(--sans); font-size: 12px; color: var(--ink); background: var(--paper); padding: 2px 5px; border-radius: 2px; box-shadow: 0 1px 3px color-mix(in srgb, var(--shadow) 20%, transparent); }
 .topo-trail-plot-cursor { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1.5px solid var(--blaze); pointer-events: none; }
 .topo-trail-plot-cursor[hidden] { display: none; }
 .topo-trail-plot { touch-action: pan-y; }
-.topo-trail-popup .maplibregl-popup-content { font-family: var(--sans); font-size: 14px; color: var(--ink); background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 3px; padding: 6px 9px; box-shadow: 0 2px 8px rgba(51,42,32,.2); }
+.topo-trail-popup .maplibregl-popup-content { font-family: var(--sans); font-size: 14px; color: var(--ink); background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 3px; padding: 6px 9px; box-shadow: 0 2px 8px color-mix(in srgb, var(--shadow) 20%, transparent); }
 .topo-trail-popup.is-photo .maplibregl-popup-content { padding: 6px; }
 .topo-trail-popup.is-photo a { display: block; }
 .topo-trail-popup.is-photo img { display: block; width: 260px; max-width: 100%; height: auto; margin: 0 0 6px; border: 0; border-radius: 2px; }
@@ -661,22 +707,22 @@ html.topo-map-open, html.topo-map-open body { overflow: hidden; }
 .topo-trail-live .maplibregl-ctrl-attrib, .topo-trail-live .maplibregl-ctrl-scale { font-family: var(--sans); font-size: 12px; }
 .topo-trail-live .maplibregl-cooperative-gesture-screen { font-family: var(--sans); }
 .topo-trail-key::before { content: ""; display: inline-block; margin-right: 6px; vertical-align: 2px; }
-.topo-trail-key-route::before { width: 16px; height: 3px; background: var(--forest); }
-.topo-trail-key-spur::before { width: 16px; border-top: 2px dashed var(--sign); }
-.topo-trail-key-pass::before { border: solid transparent; border-width: 0 5px 9px; border-bottom-color: var(--sign); vertical-align: 0; }
+.topo-trail-key-route::before { width: 16px; height: 3px; background: var(--forest-ink); }
+.topo-trail-key-spur::before { width: 16px; border-top: 2px dashed var(--sign-ink); }
+.topo-trail-key-pass::before { border: solid transparent; border-width: 0 5px 9px; border-bottom-color: var(--sign-ink); vertical-align: 0; }
 .topo-trail-key-stop::before { vertical-align: -1px; }
 .topo-trail-key-night::before { width: 8px; height: 8px; border-radius: 50%; background: var(--sign-gold); box-shadow: 0 0 0 1.5px var(--sign); vertical-align: 0; }
 .body .topo-trail-photo-pin { transform: translate(-50%, -50%); z-index: 1; }
-.topo-trail-photo-pin a, .topo-trail-key-photo::before { display: block; width: 10px; height: 10px; border-radius: 2px; background: var(--sign); box-shadow: inset 0 0 0 1px rgba(219,166,62,.55), 0 0 0 1.5px var(--paper); }
+.topo-trail-photo-pin a, .topo-trail-key-photo::before { display: block; width: 10px; height: 10px; border-radius: 2px; background: var(--sign); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sign-gold) 55%, transparent), 0 0 0 1.5px var(--paper); }
 .topo-trail-photo-pin a:hover { background: var(--link-hover); }
 .topo-trail-key-photo::before { content: ""; display: inline-block; vertical-align: -1px; }
 /* The photo viewer (trail-map.js): one photo at a time, over the page. */
-.topo-trail-viewer { max-width: min(1100px, 94vw); max-height: 94vh; padding: 12px 12px 8px; border: 1px solid var(--rule-strong); border-radius: 3px; background: var(--paper); color: var(--ink); box-shadow: 0 8px 30px rgba(51,42,32,.35); }
-.topo-trail-viewer::backdrop { background: rgba(51,42,32,.7); }
+.topo-trail-viewer { max-width: min(1100px, 94vw); max-height: 94vh; padding: 12px 12px 8px; border: 1px solid var(--rule-strong); border-radius: 3px; background: var(--paper); color: var(--ink); box-shadow: 0 8px 30px color-mix(in srgb, var(--shadow) 35%, transparent); }
+.topo-trail-viewer::backdrop { background: color-mix(in srgb, var(--shadow) 70%, transparent); }
 .topo-trail-viewer figure { margin: 0; }
 .topo-trail-viewer img { display: block; max-width: 100%; max-height: calc(94vh - 76px); width: auto; height: auto; margin: 0 auto; border-radius: 2px; }
 .topo-trail-viewer figcaption { margin: 8px 132px 0 0; min-height: 44px; display: flex; align-items: center; font-family: var(--sans); font-size: 14px; color: var(--muted); }
-.topo-trail-viewer button { position: absolute; bottom: 8px; width: 44px; height: 44px; border: 1px solid var(--rule-strong); border-radius: 3px; background: var(--paper); color: var(--sign); font-size: 20px; line-height: 1; cursor: pointer; }
+.topo-trail-viewer button { position: absolute; bottom: 8px; width: 44px; height: 44px; border: 1px solid var(--rule-strong); border-radius: 3px; background: var(--paper); color: var(--sign-ink); font-size: 20px; line-height: 1; cursor: pointer; }
 .topo-trail-viewer button:hover, .topo-trail-viewer button:focus-visible { background: var(--paper-2); }
 .topo-trail-viewer-prev { right: 108px; }
 .topo-trail-viewer-next { right: 60px; }
@@ -685,16 +731,16 @@ html.topo-map-open, html.topo-map-open body { overflow: hidden; }
 .topo-trail-plot { position: relative; height: 200px; margin-top: 40px; border-bottom: 1px solid var(--rule-strong); }
 .topo-trail-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .topo-trail-ground { fill: var(--paper-2); }
-.topo-trail-ridge { fill: none; stroke: var(--sign); stroke-width: 1.5px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.topo-trail-ridge { fill: none; stroke: var(--sign-ink); stroke-width: 1.5px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .body .topo-trail-grid { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
 .body .topo-trail-grid li { position: absolute; left: 0; right: 0; margin: 0; border-top: 1px dashed var(--rule); font-family: var(--sans); font-size: 12px; line-height: 1.2; color: var(--muted); padding-top: 3px; }
 .body .topo-trail-grid li span { background: color-mix(in srgb, var(--paper) 80%, transparent); padding: 1px 3px 1px 0; }
-.body .topo-trail-plot .topo-trail-pass { transform: translate(-5px, -9px); }
+.body .topo-trail-plot .topo-trail-pass { transform: translate(-5px, -9px); border-bottom-color: var(--sign-ink); }
 .topo-trail-pass-name { position: absolute; bottom: 14px; left: 5px; transform: translateX(-50%); font-family: var(--sans); font-size: 12px; line-height: 14px; color: var(--muted); white-space: nowrap; text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 2px var(--paper); }
 .body .topo-trail-pass.is-row1 .topo-trail-pass-name { bottom: 30px; }
 .topo-trail-pass-name::after { content: ""; position: absolute; left: 50%; top: 14px; height: 2px; border-left: 1px solid var(--rule-strong); }
 .topo-trail-pass.is-row1 .topo-trail-pass-name::after { height: 18px; }
-.body .topo-trail-plot .topo-trail-night { top: auto; bottom: 0; width: 2px; height: 8px; transform: translateX(-50%); border-radius: 0; box-shadow: none; background: var(--sign); }
+.body .topo-trail-plot .topo-trail-night { top: auto; bottom: 0; width: 2px; height: 8px; transform: translateX(-50%); border-radius: 0; box-shadow: none; background: var(--sign-ink); }
 .body .topo-trail-axis { list-style: none; position: relative; height: 18px; margin: 0; padding: 0; font-family: var(--sans); font-size: 12px; color: var(--muted); }
 .body .topo-trail-axis li { position: absolute; top: 4px; margin: 0; font-size: 12px; line-height: 1.3; transform: translateX(-50%); white-space: nowrap; }
 .body .topo-trail-axis li:first-child { transform: none; }
@@ -714,11 +760,11 @@ html.topo-map-open, html.topo-map-open body { overflow: hidden; }
 .body .topo-trail-day-items { grid-column: 1; list-style: none; margin: 0; padding: 0; }
 .body .topo-trail-day-items li { margin: 0; padding-left: 18px; position: relative; font-size: 15px; line-height: 1.55; color: var(--text-2); }
 .topo-trail-day-items li::before { content: ""; position: absolute; left: 2px; top: .55em; }
-.topo-trail-day-items .is-pass::before { border: solid transparent; border-width: 0 5px 9px; border-bottom-color: var(--sign); top: .4em; }
+.topo-trail-day-items .is-pass::before { border: solid transparent; border-width: 0 5px 9px; border-bottom-color: var(--sign-ink); top: .4em; }
 .topo-trail-day-items .is-night::before { width: 8px; height: 8px; border-radius: 50%; background: var(--sign-gold); box-shadow: 0 0 0 1.5px var(--sign); }
-.topo-trail-day-items .is-end::before { width: 9px; height: 9px; border-radius: 50%; background: var(--forest); }
+.topo-trail-day-items .is-end::before { width: 9px; height: 9px; border-radius: 50%; background: var(--forest-ink); }
 .topo-trail-day-items .is-stop::before { top: .45em; }
-.topo-trail-day-items .is-spur::before { width: 11px; border-top: 2px dashed var(--sign); top: .75em; }
+.topo-trail-day-items .is-spur::before { width: 11px; border-top: 2px dashed var(--sign-ink); top: .75em; }
 .topo-trail-day-at { font-family: var(--sans); font-size: 14px; color: var(--muted); margin-left: 4px; }
 .body .topo-trail-day-photos { grid-column: 2; grid-row: 1 / span 2; margin: 0; display: flex; gap: 6px; }
 .body .topo-trail-day-photos img { display: block; width: 72px; height: 54px !important; object-fit: cover; margin: 0; border: 1px solid var(--rule-strong); border-radius: 2px; }
@@ -743,8 +789,8 @@ html.topo-map-open, html.topo-map-open body { overflow: hidden; }
 .topo-side-block:first-child { border-top: 0; padding-top: 0; }
 .topo-side-block p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-2); }
 /* Sidebar labels are lighter than the content plaques: umber small caps over a short gold rule. */
-.topo-side-label { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--sign); display: inline-block; padding: 0 0 4px; margin: 0 0 12px; border-bottom: 2px solid var(--sign-gold); }
-.topo-side-label a { color: var(--sign); border-bottom: 0; }
+.topo-side-label { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--sign-ink); display: inline-block; padding: 0 0 4px; margin: 0 0 12px; border-bottom: 2px solid var(--sign-gold); }
+.topo-side-label a { color: var(--sign-ink); border-bottom: 0; }
 .topo-side-label a:hover { color: var(--link-hover); }
 .topo-side-portrait { display: block; width: fit-content; margin: 0 auto 12px; border-bottom: 0; }
 .topo-side-portrait img { width: 88px; height: 88px; border-radius: 50%; display: block; border: 2px solid var(--paper-2); }
@@ -757,16 +803,16 @@ html.topo-map-open, html.topo-map-open body { overflow: hidden; }
 @media (pointer: coarse) {
   .topo-years a, .topo-more-link, .topo-side-list a, .topo-log-permalink { display: inline-flex; align-items: center; min-height: 44px; }
   /* The taller box would carry the border underline 44px down, so draw the underline on the text instead. */
-  .topo-side-list a, .topo-log-permalink { border-bottom: 0; text-decoration: underline 1px rgba(46, 107, 74, .4); text-underline-offset: 3px; }
+  .topo-side-list a, .topo-log-permalink { border-bottom: 0; text-decoration: underline 1px color-mix(in srgb, var(--link) 40%, transparent); text-underline-offset: 3px; }
   .topo-recent-head { align-items: center; }
   .topo-side-list { gap: 0; }
   .topo-pager-pages a, .topo-pager-pages span { min-width: 44px; min-height: 44px; }
   .topo-map-tools button, .topo-map-expand, .topo-log-kinds .topo-kind { min-height: 44px; }
   .topo-log-kinds .topo-kind { display: inline-flex; align-items: center; }
   .body .topo-feature-list dt, .topo-feature-list dt, .body .topo-feature-list dd, .topo-feature-list dd { line-height: 44px; padding: 0; }
-  .topo-feature-list dd a { display: inline-block; border-bottom: 0; text-decoration: underline 1px rgba(46, 107, 74, .4); text-underline-offset: 3px; }
+  .topo-feature-list dd a { display: inline-block; border-bottom: 0; text-decoration: underline 1px color-mix(in srgb, var(--link) 40%, transparent); text-underline-offset: 3px; }
   .topo-map-zoom { width: 44px; height: 44px; }
-  .topo-map-readout a { display: inline-block; line-height: 44px; border-bottom: 0; text-decoration: underline 1px rgba(46, 107, 74, .4); text-underline-offset: 3px; }
+  .topo-map-readout a { display: inline-block; line-height: 44px; border-bottom: 0; text-decoration: underline 1px color-mix(in srgb, var(--link) 40%, transparent); text-underline-offset: 3px; }
 }
 
 /* Search results page */
@@ -785,7 +831,7 @@ ul.search li a { font-family: var(--serif); font-size: 24px; }
   --readthedocs-font-size: 16px;
 
   --readthedocs-search-code-font-family: var(--mono);
-  --readthedocs-search-backdrop-color: color-mix(in srgb, var(--ink) 45%, transparent);
+  --readthedocs-search-backdrop-color: color-mix(in srgb, var(--shadow) 45%, transparent);
   --readthedocs-search-color: var(--text);
   --readthedocs-search-link-color: var(--text);
   --readthedocs-search-content-background-color: var(--paper);
@@ -834,7 +880,7 @@ body .doc-diff-removed { background-color: color-mix(in srgb, var(--blaze) 25%, 
 div.tooltip[data-linkpreview-href] {
   max-width: min(600px, calc(100vw - 20px)); max-height: min(560px, 75vh); min-height: 0;
   background: var(--paper); border: 1px solid var(--rule-strong); border-radius: 3px;
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 20%, transparent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--shadow) 20%, transparent);
 }
 div.tooltip[data-linkpreview-href] .tooltip-content { padding: 20px 24px; color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.6; }
 div.tooltip[data-linkpreview-href] .tooltip-content > :first-child { margin-top: 0; }
@@ -866,9 +912,21 @@ body .doc-diff-chunk-selected { background-color: color-mix(in srgb, var(--sign-
   padding: 18px var(--pad) 22px; background: var(--forest); border-top: 3px solid var(--sign-gold);
   font-family: var(--sans); font-size: 14px; color: var(--sign-text);
 }
-.topo-footer a { color: var(--sign-text); border-bottom-color: rgba(242,235,220,.4); }
+.topo-footer a { color: var(--sign-text); border-bottom-color: color-mix(in srgb, var(--sign-text) 40%, transparent); }
 .topo-footer-stamp { white-space: nowrap; }
 .topo-footer a:hover { color: var(--sign-gold); border-bottom-color: var(--sign-gold); }
 
 /* Keyboard focus */
 a:focus-visible, input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* Dark mode, past the colors: the parts a palette swap can't reach. Last in the file so they win. */
+@media screen and (prefers-color-scheme: dark) { @supports (color: color-mix(in srgb, red, blue)) {
+  /* The USGS map is dark lines on light paper: turned negative, its lines glow faintly instead. */
+  .topo-hero::before { filter: invert(1) grayscale(1) contrast(1.6) sepia(.5); mix-blend-mode: screen; opacity: .22; }
+  @media (max-width: 760px) { .topo-hero::before { opacity: .18; } }
+  /* Logos are drawn for light backgrounds, so their tiles stay linen. */
+  .body img.topo-project-logo { background: var(--sign-text); border-color: var(--rule-strong); }
+  /* Photos dim a touch so they don't glare off the dark page. */
+  .body img:not(.plain), .topo-photos img { filter: brightness(.92); }
+  /* Code colors are in pygments-dark.css, written by topo_site.py. */
+} }
