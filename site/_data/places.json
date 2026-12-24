@@ -1812,6 +1812,7 @@
     "lon": 99.8,
     "kind": "visited",
     "years": [
+      2014,
       2026
     ]
   },
@@ -1875,6 +1876,7 @@
     "lon": 99.3,
     "kind": "visited",
     "years": [
+      2014,
       2026
     ]
   },
@@ -2128,6 +2130,7 @@
     "lon": 98.44,
     "kind": "visited",
     "years": [
+      2014,
       2018
     ]
   },
@@ -2155,6 +2158,7 @@
     "lon": 121.14,
     "kind": "visited",
     "years": [
+      2014,
       2018
     ]
   },
@@ -2182,6 +2186,7 @@
     "lon": 120.21,
     "kind": "visited",
     "years": [
+      2014,
       2018
     ]
   },
@@ -2841,6 +2846,7 @@
     "kind": "visited",
     "years": [
       2013,
+      2014,
       2025
     ]
   },
@@ -2860,6 +2866,42 @@
     "kind": "visited",
     "years": [
       2025
+    ]
+  },
+  {
+    "name": "Krabi",
+    "lat": 8.06,
+    "lon": 98.92,
+    "kind": "visited",
+    "years": [
+      2014
+    ]
+  },
+  {
+    "name": "George Town",
+    "lat": 5.41,
+    "lon": 100.33,
+    "kind": "visited",
+    "years": [
+      2014
+    ]
+  },
+  {
+    "name": "Port Orford",
+    "lat": 42.75,
+    "lon": -124.5,
+    "kind": "visited",
+    "years": [
+      2014
+    ]
+  },
+  {
+    "name": "Astoria",
+    "lat": 46.19,
+    "lon": -123.83,
+    "kind": "visited",
+    "years": [
+      2014
     ]
   }
 ]

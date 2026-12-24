@@ -521,7 +521,14 @@
       "Taipei",
       "Bangkok",
       "Manila",
-      "Kuala Lumpur"
+      "Kuala Lumpur",
+      "Pai",
+      "Krabi",
+      "Ko Lipe",
+      "Langkawi",
+      "George Town",
+      "Tainan",
+      "Taitung"
     ]
   },
   {
@@ -601,7 +608,9 @@
       "North Cascades",
       "Victoria, British Columbia",
       "Port Renfrew",
-      "Bellingham"
+      "Bellingham",
+      "Port Orford",
+      "Astoria"
     ],
     "along": [
       "Petal Pedal century",
