@@ -155,7 +155,12 @@
       "Tokyo",
       "Himeji",
       "Nara",
-      "Miyajima"
+      "Miyajima",
+      "Yokohama",
+      "Ito",
+      "Nagoya",
+      "Okayama",
+      "Osaka"
     ],
     "along": [
       "Month in Japan by train"
@@ -173,7 +178,10 @@
       "Amboseli",
       "Diani Beach, Kenya",
       "Kakamega Forest",
-      "Nairobi"
+      "Nairobi",
+      "Lake Nakuru",
+      "Naivasha",
+      "Kisumu"
     ],
     "along": [
       "Safari in Kenya",
@@ -204,7 +212,21 @@
       "Istanbul",
       "Turkish Mediterranean coast",
       "London",
-      "Utrecht"
+      "Utrecht",
+      "Edinburgh",
+      "Inverness",
+      "Glencoe",
+      "Dublin",
+      "Galway",
+      "Clifden",
+      "Glendalough",
+      "Kolašin",
+      "Lugano",
+      "Bergamo",
+      "Ljubljana",
+      "Trieste",
+      "Antalya",
+      "Fethiye"
     ],
     "along": [
       "Cycling the Netherlands",
@@ -226,7 +248,8 @@
     ],
     "places": [
       "Camino de Costa Rica",
-      "Monteverde and Arenal"
+      "Monteverde and Arenal",
+      "San José, Costa Rica"
     ],
     "along": [
       "Camino de Costa Rica"
@@ -295,7 +318,21 @@
       "Pompeii",
       "Taghazout, Morocco",
       "Seville",
-      "Malta"
+      "Malta",
+      "Verona",
+      "Lienz",
+      "Canazei",
+      "Como",
+      "Pisa",
+      "Florence",
+      "Siena",
+      "Pienza",
+      "Salerno",
+      "Naples",
+      "Fes",
+      "Jerez",
+      "Zahara de la Sierra",
+      "Vall de Núria"
     ],
     "along": [
       "Three weeks in the Dolomites"
@@ -322,7 +359,14 @@
       "Punta Arenas",
       "Torres del Paine",
       "Buenos Aires",
-      "Salkantay pass"
+      "Salkantay pass",
+      "Arequipa",
+      "Nazca",
+      "Paracas",
+      "Cajón del Maipo",
+      "Cochamó",
+      "Puerto Natales",
+      "El Calafate"
     ],
     "along": [
       "Salkantay trek",
@@ -354,7 +398,23 @@
       "Plitvice Lakes",
       "Velebit coast",
       "Roscoff",
-      "Ondres"
+      "Ondres",
+      "Bath",
+      "Plymouth",
+      "Edinburgh",
+      "Nantes",
+      "Les Sables-d’Olonne",
+      "Royan",
+      "Biscarrosse",
+      "St. Gallen",
+      "Andermatt",
+      "Zermatt",
+      "Lucerne",
+      "Zürich",
+      "Málaga",
+      "Ronda",
+      "Šibenik",
+      "Zadar"
     ],
     "along": [
       "La Vélodyssée",
@@ -377,7 +437,14 @@
       "Angkor",
       "Taroko Gorge",
       "Taipei",
-      "Huế"
+      "Huế",
+      "Pai",
+      "Chiang Dao",
+      "Hanoi",
+      "Taitung",
+      "Kaohsiung",
+      "Maolin",
+      "Tainan"
     ],
     "along": [
       "Two weeks in Taiwan by train"
@@ -466,7 +533,11 @@
     ],
     "places": [
       "Pacific Crest Trail, Campo",
-      "Mount Whitney"
+      "Mount Whitney",
+      "Idyllwild",
+      "Big Bear Lake",
+      "Wrightwood",
+      "Tehachapi"
     ],
     "along": [
       "Pacific Crest Trail"
@@ -524,7 +595,13 @@
       "Summer Lake Hot Springs",
       "Mount Adams",
       "Vancouver to Bellingham",
-      "Sawtooth Mountains"
+      "Sawtooth Mountains",
+      "Eugene, Oregon",
+      "Mount Baker",
+      "North Cascades",
+      "Victoria, British Columbia",
+      "Port Renfrew",
+      "Bellingham"
     ],
     "along": [
       "Petal Pedal century",
